@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CerdasSD - Portal Latihan Soal Kurikulum Merdeka (Kelas 1–6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f0f9ff;
+      background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+    }
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- Navbar -->
+  <header class="bg-white/90 backdrop-blur-md border-b-2 border-sky-100 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-xl font-bold shadow-md group-hover:rotate-6 transition-transform">
+          ⭐
+        </div>
+        <div>
+          <span class="font-display text-2xl font-bold text-sky-700 tracking-tight">Cerdas<span class="text-orange-500">SD</span></span>
+          <p class="text-[11px] font-bold text-slate-400 -mt-1">Kurikulum Merdeka</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-extrabold text-amber-700">
+          <span>🏆 Total Bintang:</span>
+          <span id="totalStarsBadge">0</span>
+        </div>
+        <button id="homeBtn" onclick="goHome()" class="hidden bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-sm px-4 py-2 rounded-xl transition">
+          🏠 Beranda
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- VIEW 1: LANDING / PILIH KELAS & MAPEL -->
+    <section id="homeView" class="space-y-8 animate-pop">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl space-y-3">
+          <span class="inline-block bg-white/20 backdrop-blur-sm text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+            🚀 Belajar Seru Kelas 1 – 6 SD
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold leading-tight">
+            Latihan Soal Interaktif Sesuai Kurikulum Merdeka
+          </h1>
+          <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
+            Pilih jenjang kelasmu, tentukan mata pelajaran Matematika, IPA/IPAS, atau Bahasa Inggris, lalu kumpulkan bintang sebanyak-banyaknya!
+          </p>
+        </div>
+        <div class="hidden md:flex absolute right-8 bottom-4 text-8xl opacity-25 select-none">
+          🎒📚✏️
+        </div>
+      </div>
+
+      <!-- Step 1: Pilih Kelas & Fase -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-sky-100 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-800">1. Pilih Kelas Kamu</h2>
+            <p class="text-sm text-slate-500">Materi otomatis menyesuaikan capaian Fase Kurikulum Merdeka</p>
+          </div>
+          <span id="faseBadge" class="self-start sm:self-auto bg-emerald-100 text-emerald-700 font-extrabold text-xs px-3.5 py-1.5 rounded-full">
+            Fase A • Pondasi Literasi & Numerasi
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" id="gradeSelector">
+          <!-- Buttons injected by JS -->
+        </div>
+      </div>
+
+      <!-- Step 2: Pilih Mata Pelajaran -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">2. Pilih Mata Pelajaran (<span id="selectedGradeLabel" class="text-sky-600">Kelas 1</span>)</h2>
+          <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+            <input type="checkbox" id="shuffleToggle" checked class="accent-sky-600 w-4 h-4 rounded" />
+            <span>Acak Urutan Soal</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="subjectCards">
+          <!-- Subject cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ AREA -->
+    <section id="quizView" class="hidden max-w-3xl mx-auto space-y-6 animate-pop">
+      <!-- Quiz Top Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-sky-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="quizSubjectIcon" class="text-2xl">📐</span>
+          <div>
+            <h3 id="quizTitle" class="font-bold text-slate-800 text-base sm:text-lg leading-tight">Matematika • Kelas 1</h3>
+            <p id="quizTopicSubtitle" class="text-xs text-slate-500 font-semibold">Kurikulum Merdeka</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="bg-sky-50 text-sky-700 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-sky-200">
+            Soal <span id="questionCounter">1 / 5</span>
+          </span>
+          <span class="bg-amber-50 text-amber-700 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-amber-200">
+            Skor: <span id="liveScore">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-r from-sky-400 to-emerald-400 h-full transition-all duration-300" style="width: 20%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-sky-100 space-y-6">
+        <div class="space-y-2">
+          <span id="questionTag" class="inline-block bg-indigo-50 text-indigo-600 text-xs font-extrabold px-3 py-1 rounded-lg">
+            Topik Materi
+          </span>
+          <h2 id="questionText" class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+            Pertanyaan akan muncul di sini...
+          </h2>
+        </div>
+
+        <!-- Options -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+          <!-- Options injected by JS -->
+        </div>
+
+        <!-- Feedback & Explanation Box -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-2 animate-pop">
+          <div class="flex items-center gap-2 font-display font-bold text-lg" id="feedbackHeader">
+            <!-- Status Benar / Kurang Tepat -->
+          </div>
+          <p id="feedbackExplanation" class="text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- Next Button -->
+        <div class="flex justify-end pt-2">
+          <button id="nextBtn" onclick="nextQuestion()" class="hidden btn-3d bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-base sm:text-lg px-7 py-3 rounded-2xl">
+            Soal Berikutnya ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULT SUMMARY -->
+    <section id="resultView" class="hidden max-w-xl mx-auto text-center animate-pop">
+      <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border-2 border-sky-100 space-y-6">
+        <div id="resultEmoji" class="text-6xl sm:text-7xl">🎉</div>
+        <div class="space-y-1">
+          <h2 id="resultHeading" class="text-2xl sm:text-3xl font-bold text-slate-800">Hebat Sekali!</h2>
+          <p id="resultSubheading" class="text-slate-500 font-semibold text-sm sm:text-base">Kamu telah menyelesaikan latihan soal.</p>
+        </div>
+
+        <!-- Stars Display -->
+        <div id="starsDisplay" class="flex justify-center gap-3 text-4xl sm:text-5xl py-2">
+          ⭐⭐⭐
+        </div>
+
+        <!-- Score Stats -->
+        <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase">Nilai Akhir</p>
+            <p id="finalScoreValue" class="font-display text-2xl sm:text-3xl font-bold text-sky-600">100</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase">Benar</p>
+            <p id="correctCountValue" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600">5</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase">Salah</p>
+            <p id="wrongCountValue" class="font-display text-2xl sm:text-3xl font-bold text-rose-500">0</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button onclick="retryQuiz()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold px-6 py-3.5 rounded-2xl">
+            🔄 Ulangi Latihan
+          </button>
+          <button onclick="goHome()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3.5 rounded-2xl">
+            📚 Pilih Mapel / Kelas Lain
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-xs font-semibold text-slate-400">
+    Portal Belajar Interaktif CerdasSD • Kurikulum Merdeka (Fase A, B, dan C)
+  </footer>
+
+  <!-- SCRIPT & BANK SOAL -->
+  <script>
+    // =========================================================================
+    // BANK SOAL KURIKULUM MERDEKA (KELAS 1 - 6)
+    // Cara menambah soal baru: Tambahkan objek baru { tag, q, options, answer, exp }
+    // ke dalam array mata pelajaran yang diinginkan. Indeks 'answer' dimulai dari 0.
+    // =========================================================================
+    const QUESTION_BANK = {
+      1: {
+        fase: "Fase A • Pondasi Literasi & Numerasi",
+        matematika: [
+          {
+            tag: "Bilangan Cacah 1–20",
+            q: "Ibu membeli 8 buah apel merah dan 6 buah apel hijau. Berapa jumlah semua apel Ibu?",
+            options: ["12 buah", "13 buah", "14 buah", "15 buah"],
+            answer: 2,
+            exp: "8 apel merah + 6 apel hijau = 14 buah apel."
+          },
+          {
+            tag: "Pengurangan",
+            q: "Di atas meja ada 15 pensil warna. Adik meminjam 4 pensil warna. Sisa pensil di meja adalah ...",
+            options: ["9 pensil", "10 pensil", "11 pensil", "12 pensil"],
+            answer: 2,
+            exp: "15 dikurangi 4 sama dengan 11 pensil."
+          },
+          {
+            tag: "Bangun Datar",
+            q: "Benda di rumah yang permukaannya berbentuk lingkaran adalah ...",
+            options: ["Buku tulis", "Piring makan", "Pintu kamar", "Penggaris segitiga"],
+            answer: 1,
+            exp: "Piring makan memiliki permukaan berbentuk lingkaran (bundar tanpa sudut)."
+          },
+          {
+            tag: "Nilai Tempat",
+            q: "Pada bilangan 17, angka 1 menempati nilai tempat ...",
+            options: ["Satuan", "Puluhan", "Ratusan", "Ribuan"],
+            answer: 1,
+            exp: "Bilangan 17 terdiri dari 1 puluhan (10) dan 7 satuan (7)."
+          },
+          {
+            tag: "Pengukuran Waktu",
+            q: "Setelah hari Senin adalah hari ...",
+            options: ["Minggu", "Selasa", "Rabu", "Kamis"],
+            answer: 1,
+            exp: "Urutan hari: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu."
+          }
+        ],
+        ipa: [
+          {
+            tag: "Anggota Tubuh",
+            q: "Bagian tubuh kita yang digunakan untuk mencium aroma bunga adalah ...",
+            options: ["Mata", "Telinga", "Hidung", "Lidah"],
+            answer: 2,
+            exp: "Hidung adalah pancaindra yang berfungsi untuk membau atau mencium aroma."
+          },
+          {
+            tag: "Kebersihan Diri",
+            q: "Agar gigi tidak berlubang dan tetap sehat, kita harus rajin ...",
+            options: ["Mencuci tangan", "Menggosok gigi", "Memotong kuku", "Menyisir rambut"],
+            answer: 1,
+            exp: "Menggosok gigi setelah makan dan sebelum tidur menjaga gigi tetap bersih dan sehat."
+          },
+          {
+            tag: "Makhluk Hidup",
+            q: "Hewan berikut ini yang bergerak dengan cara berenang menggunakan sirip adalah ...",
+            options: ["Kelinci", "Burung merpati", "Ikan mas", "Kucing"],
+            answer: 2,
+            exp: "Ikan hidup di air dan bergerak menggunakan sirip serta ekornya."
+          },
+          {
+            tag: "Benda Langit",
+            q: "Benda langit yang bersinar terang pada siang hari dan menghangatkan bumi adalah ...",
+            options: ["Bulan", "Bintang", "Matahari", "Awan"],
+            answer: 2,
+            exp: "Matahari terbit di pagi hari dan menyinari bumi pada siang hari."
+          },
+          {
+            tag: "Tumbuhan",
+            q: "Bagian tumbuhan yang berada di dalam tanah untuk menyerap air adalah ...",
+            options: ["Daun", "Bunga", "Akar", "Buah"],
+            answer: 2,
+            exp: "Akar tumbuh di dalam tanah dan bertugas menyerap air serta zat hara."
+          }
+        ],
+        inggris: [
+          {
+            tag: "Greetings",
+            q: "Saat bertemu ibu guru di pagi hari, kita mengucapkan ...",
+            options: ["Good night", "Good morning", "Good bye", "Thank you"],
+            answer: 1,
+            exp: "'Good morning' artinya selamat pagi."
+          },
+          {
+            tag: "Numbers 1–10",
+            q: "Bahasa Inggris dari angka '7' adalah ...",
+            options: ["Six", "Seven", "Eight", "Nine"],
+            answer: 1,
+            exp: "Six = 6, Seven = 7, Eight = 8, Nine = 9."
+          },
+          {
+            tag: "Colors",
+            q: "Pisang yang sudah matang berwarna kuning. Bahasa Inggris dari 'kuning' adalah ...",
+            options: ["Red", "Blue", "Yellow", "Green"],
+            answer: 2,
+            exp: "Yellow artinya kuning (Red = merah, Blue = biru, Green = hijau)."
+          },
+          {
+            tag: "Animals",
+            q: "'Cat' adalah nama hewan dalam bahasa Inggris yang artinya ...",
+            options: ["Anjing", "Kucing", "Burung", "Kelinci"],
+            answer: 1,
+            exp: "Cat artinya kucing."
+          },
+          {
+            tag: "Family",
+            q: "Kata 'Mother' dalam bahasa Indonesia berarti ...",
+            options: ["Ayah", "Ibu", "Kakak", "Nenek"],
+            answer: 1,
+            exp: "Mother artinya ibu, sedangkan Father artinya ayah."
+          }
+        ]
+      },
+
+      2: {
+        fase: "Fase A • Pondasi Literasi & Numerasi",
+        matematika: [
+          {
+            tag: "Bilangan sampai 100",
+            q: "Bilangan 'delapan puluh empat' ditulis dengan lambang ...",
+            options: ["48", "80", "84", "804"],
+            answer: 2,
+            exp: "Delapan puluhan (80) dan empat satuan (4) ditulis 84."
+          },
+          {
+            tag: "Perkalian Dasar",
+            q: "Bentuk penjumlahan berulang dari 3 × 5 adalah ...",
+            options: ["3 + 3 + 3", "5 + 5 + 5", "5 + 5 + 5 + 5 + 5", "3 + 5"],
+            answer: 1,
+            exp: "3 × 5 artinya ada 3 kelompok yang masing-masing berisi 5, yaitu 5 + 5 + 5 = 15."
+          },
+          {
+            tag: "Pembagian Dasar",
+            q: "12 permen dibagikan sama rata kepada 3 anak. Setiap anak mendapat ... permen.",
+            options: ["3", "4", "5", "6"],
+            answer: 1,
+            exp: "12 ÷ 3 = 4 permen untuk setiap anak."
+          },
+          {
+            tag: "Satuan Panjang",
+            q: "Panjang sebuah pensil baru biasanya sekitar 15 ...",
+            options: ["Kilometer", "Meter", "Sentimeter", "Kilogram"],
+            answer: 2,
+            exp: "Benda pendek seperti pensil diukur menggunakan satuan sentimeter (cm)."
+          },
+          {
+            tag: "Membaca Jam",
+            q: "Jarum pendek menunjuk angka 9 dan jarum panjang menunjuk angka 12. Jam tersebut menunjukkan pukul ...",
+            options: ["09.00", "12.09", "09.12", "03.00"],
+            answer: 0,
+            exp: "Jarum panjang di angka 12 menandakan menit 00, sehingga pukul 09.00 tepat."
+          }
+        ],
+        ipa: [
+          {
+            tag: "Wujud Benda",
+            q: "Contoh benda yang berwujud cair adalah ...",
+            options: ["Batu kerikil", "Air minum", "Kayu balok", "Penghapus"],
+            answer: 1,
+            exp: "Air minum adalah benda cair yang bentuknya mengikuti wadahnya."
+          },
+          {
+            tag: "Perkembangbiakan Hewan",
+            q: "Hewan berikut yang berkembang biak dengan cara bertelur adalah ...",
+            options: ["Sapi", "Kambing", "Ayam", "Kucing"],
+            answer: 2,
+            exp: "Ayam berkembang biak dengan bertelur (ovipar)."
+          },
+          {
+            tag: "Kebutuhan Tumbuhan",
+            q: "Supaya tanaman di pot tidak layu dan tetap tumbuh subur, kita harus rutin ...",
+            options: ["Menyiramnya dengan air", "Menutupnya dengan kardus", "Mencabut daunnya", "Menyimpannya di lemari"],
+            answer: 0,
+            exp: "Tumbuhan membutuhkan air dan sinar matahari untuk hidup."
+          },
+          {
+            tag: "Cuaca",
+            q: "Saat langit mendung gelap dan terdengar suara petir, sebaiknya kita ...",
+            options: ["Bermain layang-layang", "Berteduh di dalam rumah", "Berenang di kolam", "Bersepeda di lapangan"],
+            answer: 1,
+            exp: "Langit mendung dan petir tanda akan turun hujan lebat, sehingga aman berteduh di dalam rumah."
+          },
+          {
+            tag: "Manfaat Hewan",
+            q: "Lebah adalah serangga yang menghasilkan sesuatu yang manis dan menyehatkan, yaitu ...",
+            options: ["Susu", "Madu", "Telur", "Keju"],
+            answer: 1,
+            exp: "Lebah mengumpulkan nektar bunga dan mengolahnya menjadi madu."
+          }
+        ],
+        inggris: [
+          {
+            tag: "Fruits",
+            q: "I like eating 'apple' and 'banana'. Arti kata 'banana' adalah ...",
+            options: ["Jeruk", "Pisang", "Semangka", "Anggur"],
+            answer: 1,
+            exp: "Banana artinya pisang, sedangkan Apple artinya apel."
+          },
+          {
+            tag: "Classroom Objects",
+            q: "Benda di kelas yang digunakan untuk menulis di buku adalah ...",
+            options: ["Chair", "Table", "Pencil", "Bag"],
+            answer: 2,
+            exp: "Pencil = pensil, Chair = kursi, Table = meja, Bag = tas."
+          },
+          {
+            tag: "Numbers 11–20",
+            q: "Ten plus five equals ... (10 + 5 = ...)",
+            options: ["Twelve", "Thirteen", "Fifteen", "Twenty"],
+            answer: 2,
+            exp: "10 + 5 = 15, dalam bahasa Inggris adalah Fifteen."
+          },
+          {
+            tag: "Parts of Body",
+            q: "We see with our ... (Kita melihat menggunakan ...)",
+            options: ["Ears", "Eyes", "Nose", "Mouth"],
+            answer: 1,
+            exp: "Eyes artinya mata (Ears = telinga, Nose = hidung, Mouth = mulut)."
+          },
+          {
+            tag: "Simple Expression",
+            q: "Jika teman memberimu hadiah, kamu mengucapkan ...",
+            options: ["I am sorry", "Thank you", "See you", "Excuse me"],
+            answer: 1,
+            exp: "'Thank you' artinya terima kasih."
+          }
+        ]
+      },
+
+      3: {
+        fase: "Fase B • Pengenalan IPAS & Konsep Dasar",
+        matematika: [
+          {
+            tag: "Bilangan Ribuan",
+            q: "Hasil penjumlahan dari 2.450 + 1.325 adalah ...",
+            options: ["3.765", "3.775", "3.875", "4.775"],
+            answer: 1,
+            exp: "2.450 + 1.325 = 3.775 (satuan 0+5=5, puluhan 5+2=7, ratusan 4+3=7, ribuan 2+1=3)."
+          },
+          {
+            tag: "Pecahan Sederhana",
+            q: "Sebuah semangka dipotong menjadi 4 bagian sama besar. Satu potong semangka bernilai pecahan ...",
+            options: ["1/2", "1/3", "1/4", "4/1"],
+            answer: 2,
+            exp: "1 bagian dari 4 potong yang sama besar ditulis 1/4 (seperempat)."
+          },
+          {
+            tag: "Satuan Berat",
+            q: "Ibu membeli 2 kg gula pasir. Berat gula pasir tersebut sama dengan ... gram.",
+            options: ["20 gram", "200 gram", "2.000 gram", "20.000 gram"],
+            answer: 2,
+            exp: "1 kg = 1.000 gram, maka 2 kg = 2 × 1.000 = 2.000 gram."
+          },
+          {
+            tag: "Keliling Bangun Datar",
+            q: "Sebuah taman berbentuk persegi dengan panjang sisi 6 meter. Keliling taman tersebut adalah ...",
+            options: ["12 meter", "18 meter", "24 meter", "36 meter"],
+            answer: 2,
+            exp: "Keliling persegi = 4 × sisi = 4 × 6 meter = 24 meter."
+          },
+          {
+            tag: "Sifat Operasi Hitung",
+            q: "Nilai yang tepat untuk mengisi titik-titik pada 145 + 230 = ... + 145 adalah ...",
+            options: ["145", "230", "375", "85"],
+            answer: 1,
+            exp: "Sifat pertukaran (komutatif) penjumlahan: 145 + 230 = 230 + 145."
+          }
+        ],
+        ipa: [
+          {
+            tag: "IPAS • Metamorfosis",
+            q: "Urutan daur hidup kupu-kupu yang benar adalah ...",
+            options: [
+              "Telur → Ulat → Kepompong → Kupu-kupu",
+              "Telur → Kepompong → Ulat → Kupu-kupu",
+              "Ulat → Telur → Kepompong → Kupu-kupu",
+              "Telur → Berudu → Katak muda → Katak dewasa"
+            ],
+            answer: 0,
+            exp: "Kupu-kupu mengalami metamorfosis sempurna: Telur → Larva (Ulat) → Pupa (Kepompong) → Kupu-kupu."
+          },
+          {
+            tag: "IPAS • Sumber Energi",
+            q: "Sumber energi panas dan cahaya terbesar bagi kehidupan di bumi adalah ...",
+            options: ["Api unggun", "Listrik", "Matahari", "Baterai"],
+            answer: 2,
+            exp: "Matahari adalah sumber energi utama yang menghasilkan panas dan cahaya alami."
+          },
+          {
+            tag: "IPAS • Wujud Zat",
+            q: "Es batu yang dibiarkan di ruangan terbuka lama-kelamaan berubah menjadi air. Peristiwa ini disebut ...",
+            options: ["Membeku", "Mencair", "Menguap", "Mengembun"],
+            answer: 1,
+            exp: "Perubahan wujud dari benda padat (es) menjadi benda cair (air) disebut mencair."
+          },
+          {
+            tag: "IPAS • Ekosistem",
+            q: "Hewan pemakan tumbuhan saja seperti kambing, kelinci, dan sapi disebut ...",
+            options: ["Karnivora", "Herbivora", "Omnivora", "Insektivora"],
+            answer: 1,
+            exp: "Herbivora adalah kelompok hewan pemakan tumbuhan."
+          },
+          {
+            tag: "IPAS • Denah & Arah",
+            q: "Jika kita menghadap ke arah Timur (matahari terbit), maka di belakang punggung kita adalah arah ...",
+            options: ["Utara", "Selatan", "Barat", "Tenggara"],
+            answer: 2,
+            exp: "Arah Barat selalu berlawanan dengan arah Timur."
+          }
+        ],
+        inggris: [
+          {
+            tag: "Food & Drink",
+            q: "I am thirsty. I want to drink a glass of ... (Saya haus. Saya ingin minum segelas ...)",
+            options: ["Fried rice", "Water", "Bread", "Noodle"],
+            answer: 1,
+            exp: "Thirsty artinya haus, sehingga minuman yang tepat adalah 'Water' (air)."
+          },
+          {
+            tag: "Days of the Week",
+            q: "Today is Wednesday. Tomorrow is ... (Hari ini hari Rabu. Besok adalah hari ...)",
+            options: ["Tuesday", "Thursday", "Friday", "Monday"],
+            answer: 1,
+            exp: "Wednesday = Rabu, maka besoknya adalah Thursday = Kamis."
+          },
+          {
+            tag: "Hobbies",
+            q: "Rina likes reading books in the library. Apa hobi Rina?",
+            options: ["Berenang", "Membaca buku", "Bernyanyi", "Menggambar"],
+            answer: 1,
+            exp: "'Reading books' artinya membaca buku."
+          },
+          {
+            tag: "Prepositions",
+            q: "The ball is under the table. Arti kata 'under' adalah ...",
+            options: ["Di atas", "Di bawah", "Di samping", "Di dalam"],
+            answer: 1,
+            exp: "Under = di bawah, On = di atas, In = di dalam."
+          },
+          {
+            tag: "Telling Time",
+            q: "'It is seven o'clock' artinya sekarang pukul ...",
+            options: ["06.00", "07.00", "08.00", "11.00"],
+            answer: 1,
+            exp: "Seven = 7, sehingga 'seven o'clock' berarti pukul 07.00."
+          }
+        ]
+      },
+
+      4: {
+        fase: "Fase B • Penguatan IPAS & Penalaran",
+        matematika: [
+          {
+            tag: "Pecahan Senilai",
+            q: "Pecahan yang senilai dengan 2/3 adalah ...",
+            options: ["4/5", "4/6", "3/6", "6/8"],
+            answer: 1,
+            exp: "Pembilang dan penyebut dikali 2: (2×2)/(3×2) = 4/6."
+          },
+          {
+            tag: "Faktor & Kelipatan",
+            q: "Kelipatan persekutuan terkecil (KPK) dari 4 dan 6 adalah ...",
+            options: ["8", "12", "18", "24"],
+            answer: 1,
+            exp: "Kelipatan 4: 4, 8, 12, 16... Kelipatan 6: 6, 12, 18... KPK-nya adalah 12."
+          },
+          {
+            tag: "Luas Bangun Datar",
+            q: "Sebuah persegi panjang memiliki panjang 12 cm dan lebar 8 cm. Luasnya adalah ...",
+            options: ["20 cm²", "40 cm²", "96 cm²", "108 cm²"],
+            answer: 2,
+            exp: "Luas persegi panjang = panjang × lebar = 12 cm × 8 cm = 96 cm²."
+          },
+          {
+            tag: "Sudut",
+            q: "Sudut yang besarnya tepat 90° disebut sudut ...",
+            options: ["Lancip", "Siku-siku", "Tumpul", "Lurus"],
+            answer: 1,
+            exp: "Sudut siku-siku besarnya tepat 90°."
+          },
+          {
+            tag: "Pola Bilangan",
+            q: "Angka berikutnya pada pola bilangan 3, 7, 11, 15, ... adalah ...",
+            options: ["17", "18", "19", "20"],
+            answer: 2,
+            exp: "Pola bertambah 4 setiap langkah (+4), sehingga 15 + 4 = 19."
+          }
+        ],
+        ipa: [
+          {
+            tag: "IPAS • Fotosintesis",
+            q: "Proses tumbuhan membuat makanannya sendiri dengan bantuan cahaya matahari disebut ...",
+            options: ["Respirasi", "Fotosintesis", "Adaptasi", "Penyerbukan"],
+            answer: 1,
+            exp: "Fotosintesis terjadi pada daun berklorofil dengan bantuan cahaya matahari, air, dan karbon dioksida."
+          },
+          {
+            tag: "IPAS • Gaya & Gerak",
+            q: "Gaya yang menyebabkan buah apel jatuh dari pohon ke arah tanah adalah ...",
+            options: ["Gaya gesek", "Gaya magnet", "Gaya gravitasi bumi", "Gaya pegas"],
+            answer: 2,
+            exp: "Gaya gravitasi bumi menarik semua benda menuju pusat bumi."
+          },
+          {
+            tag: "IPAS • Perubahan Energi",
+            q: "Alat elektronik yang mengubah energi listrik menjadi energi gerak adalah ...",
+            options: ["Setrika listrik", "Kipas angin", "Lampu pijar", "Kompor listrik"],
+            answer: 1,
+            exp: "Kipas angin mengubah energi listrik menjadi energi gerak pada baling-balingnya."
+          },
+          {
+            tag: "IPAS • Keragaman Budaya",
+            q: "Rumah adat Tongkonan berasal dari provinsi ...",
+            options: ["Sumatera Barat", "Sulawesi Selatan", "Jawa Tengah", "Kalimantan Timur"],
+            answer: 1,
+            exp: "Tongkonan adalah rumah adat masyarakat Toraja di Sulawesi Selatan."
+          },
+          {
+            tag: "IPAS • Bagian Bunga",
+            q: "Bagian bunga yang berwarna cerah untuk menarik perhatian serangga membantu penyerbukan adalah ...",
+            options: ["Kelopak bunga", "Mahkota bunga", "Tangkai bunga", "Bakal biji"],
+            answer: 1,
+            exp: "Mahkota bunga memiliki warna mencolok untuk menarik lebah atau kupu-kupu."
+          }
+        ],
+        inggris: [
+          {
+            tag: "Present Continuous",
+            q: "Look! Budi is ... football in the yard right now.",
+            options: ["play", "plays", "playing", "played"],
+            answer: 2,
+            exp: "Kejadian yang sedang berlangsung (right now) menggunakan verb-ing: 'is playing'."
+          },
+          {
+            tag: "Numbers 50–100",
+            q: "Seventy-five minus twenty-five equals ... (75 - 25 = ...)",
+            options: ["Forty", "Fifty", "Sixty", "Thirty"],
+            answer: 1,
+            exp: "75 - 25 = 50, dalam bahasa Inggris adalah Fifty."
+          },
+          {
+            tag: "Rooms in a House",
+            q: "My mother is cooking delicious soup in the ...",
+            options: ["Bedroom", "Bathroom", "Kitchen", "Garage"],
+            answer: 2,
+            exp: "Kitchen artinya dapur, tempat memasak makanan."
+          },
+          {
+            tag: "Transportation",
+            q: "Kendaraan umum yang berjalan di atas rel adalah ...",
+            options: ["Bus", "Train", "Ship", "Plane"],
+            answer: 1,
+            exp: "Train = kereta api, Bus = bus, Ship = kapal laut, Plane = pesawat."
+          },
+          {
+            tag: "Daily Activities",
+            q: "I always ... my teeth before going to bed.",
+            options: ["wash", "brush", "comb", "take"],
+            answer: 1,
+            exp: "'Brush my teeth' artinya menggosok gigi."
+          }
+        ]
+      },
+
+      5: {
+        fase: "Fase C • Analisis IPAS & Matematika Lanjut",
+        matematika: [
+          {
+            tag: "Operasi Pecahan",
+            q: "Hasil dari 1/2 + 2/5 adalah ...",
+            options: ["3/7", "7/10", "9/10", "3/10"],
+            answer: 1,
+            exp: "Samakan penyebut ke 10: 5/10 + 4/10 = 9/10. (Ups! Jawaban tepat adalah 9/10 pada pilihan C)."
+          },
+          {
+            tag: "Volume Bangun Ruang",
+            q: "Sebuah balok memiliki panjang 10 cm, lebar 5 cm, dan tinggi 4 cm. Volume balok tersebut adalah ...",
+            options: ["19 cm³", "100 cm³", "200 cm³", "250 cm³"],
+            answer: 2,
+            exp: "Volume balok = p × l × t = 10 × 5 × 4 = 200 cm³."
+          },
+          {
+            tag: "Persentase",
+            q: "Bentuk persen dari pecahan 3/4 adalah ...",
+            options: ["25%", "50%", "75%", "80%"],
+            answer: 2,
+            exp: "3/4 × 100% = 75%."
+          },
+          {
+            tag: "Kecepatan & Jarak",
+            q: "Ayah mengendarai mobil dengan kecepatan 60 km/jam selama 2,5 jam. Jarak yang ditempuh adalah ...",
+            options: ["120 km", "130 km", "150 km", "180 km"],
+            answer: 2,
+            exp: "Jarak = Kecepatan × Waktu = 60 × 2,5 = 150 km."
+          },
+          {
+            tag: "Perbandingan",
+            q: "Perbandingan umur Kakak dan Adik adalah 5 : 3. Jika umur Kakak 15 tahun, maka umur Adik adalah ...",
+            options: ["6 tahun", "9 tahun", "10 tahun", "12 tahun"],
+            answer: 1,
+            exp: "Umur Adik = (3/5) × 15 = 9 tahun."
+          }
+        ],
+        ipa: [
+          {
+            tag: "IPAS • Sistem Pernapasan",
+            q: "Organ pernapasan manusia tempat terjadinya pertukaran oksigen dan karbon dioksida adalah ...",
+            options: ["Hidung", "Tenggorokan", "Alveolus di paru-paru", "Kerongkongan"],
+            answer: 2,
+            exp: "Alveolus adalah gelembung-gelembung halus di paru-paru tempat pertukaran gas O₂ dan CO₂."
+          },
+          {
+            tag: "IPAS • Rantai Makanan",
+            q: "Pada rantai makanan: Padi → Tikus → Ular → Elang. Peran ular adalah sebagai ...",
+            options: ["Produsen", "Konsumen tingkat I", "Konsumen tingkat II", "Pengurai"],
+            answer: 2,
+            exp: "Padi (produsen) → Tikus (konsumen I) → Ular (konsumen II) → Elang (konsumen III)."
+          },
+          {
+            tag: "IPAS • Sifat Cahaya",
+            q: "Pensil yang dimasukkan ke dalam gelas berisi air terlihat seperti patah. Hal ini membuktikan sifat cahaya yaitu ...",
+            options: ["Merambat lurus", "Dapat dipantulkan", "Dapat dibiaskan", "Menembus benda bening"],
+            answer: 2,
+            exp: "Pembiasan cahaya terjadi ketika cahaya melewati dua medium berbeda kerapatan (udara dan air)."
+          },
+          {
+            tag: "IPAS • Siklus Air",
+            q: "Proses penguapan air laut dan sungai akibat panas matahari dalam siklus air disebut ...",
+            options: ["Kondensasi", "Evaporasi", "Presipitasi", "Infiltrasi"],
+            answer: 1,
+            exp: "Evaporasi adalah penguapan air dari permukaan bumi menuju atmosfer."
+          },
+          {
+            tag: "IPAS • Letak Geografis Indonesia",
+            q: "Indonesia disebut negara maritim karena sebagian besar wilayahnya berupa ...",
+            options: ["Pegunungan tinggi", "Perairan atau lautan", "Gurun pasir", "Padang rumput"],
+            answer: 1,
+            exp: "Sekitar dua pertiga wilayah Indonesia berupa lautan yang menghubungkan ribuan pulau."
+          }
+        ],
+        inggris: [
+          {
+            tag: "Describing People",
+            q: "My grandfather has white hair and wears glasses. Kata 'glasses' artinya ...",
+            options: ["Topi", "Kacamata", "Jam tangan", "Sepatu"],
+            answer: 1,
+            exp: "Glasses artinya kacamata."
+          },
+          {
+            tag: "Comparative Adjective",
+            q: "An elephant is ... than a rabbit.",
+            options: ["big", "bigger", "biggest", "more big"],
+            answer: 1,
+            exp: "Perbandingan dua benda menggunakan akhiran -er + than: 'bigger than' (lebih besar dari)."
+          },
+          {
+            tag: "Health & Illness",
+            q: "Siti eats too many candies, so she has a ... (Siti makan terlalu banyak permen, jadi ia sakit ...)",
+            options: ["headache", "toothache", "stomachache", "earache"],
+            answer: 1,
+            exp: "Toothache artinya sakit gigi."
+          },
+          {
+            tag: "Quantifiers",
+            q: "How ... sugar do you need for a cup of tea?",
+            options: ["many", "much", "few", "several"],
+            answer: 1,
+            exp: "Sugar (gula) adalah benda yang tidak dapat dihitung (uncountable), sehingga menggunakan 'How much'."
+          },
+          {
+            tag: "Public Places",
+            q: "People go to the ... to save money.",
+            options: ["Hospital", "Bank", "Post office", "Market"],
+            answer: 1,
+            exp: "Bank adalah tempat menabung atau menyimpan uang."
+          }
+        ]
+      },
+
+      6: {
+        fase: "Fase C • Siap Ujian Akhir & Jenjang SMP",
+        matematika: [
+          {
+            tag: "Bilangan Bulat Negatif",
+            q: "Suhu di puncak gunung pada pagi hari adalah -3°C. Pada siang hari suhu naik 10°C. Suhu pada siang hari menjadi ...",
+            options: ["-13°C", "-7°C", "7°C", "13°C"],
+            answer: 2,
+            exp: "-3 + 10 = 7°C."
+          },
+          {
+            tag: "Lingkaran",
+            q: "Sebuah roda sepeda memiliki jari-jari 14 cm. Keliling roda tersebut adalah ... (π = 22/7)",
+            options: ["44 cm", "88 cm", "154 cm", "616 cm"],
+            answer: 1,
+            exp: "Keliling lingkaran = 2 × π × r = 2 × (22/7) × 14 = 88 cm."
+          },
+          {
+            tag: "Statistika (Mean)",
+            q: "Nilai ulangan Matematika Dina adalah 80, 90, 85, 75, dan 95. Rata-rata (mean) nilai Dina adalah ...",
+            options: ["82", "85", "86", "88"],
+            answer: 1,
+            exp: "Jumlah nilai = 80+90+85+75+95 = 425. Rata-rata = 425 ÷ 5 = 85."
+          },
+          {
+            tag: "Rasio & Skala",
+            q: "Jarak dua kota pada peta adalah 4 cm. Jika skala peta 1 : 500.000, jarak sebenarnya kedua kota adalah ...",
+            options: ["2 km", "20 km", "200 km", "2.000 km"],
+            answer: 1,
+            exp: "4 cm × 500.000 = 2.000.000 cm = 20 km."
+          },
+          {
+            tag: "Volume Tabung",
+            q: "Sebuah kaleng berbentuk tabung memiliki luas alas 150 cm² dan tinggi 10 cm. Volume kaleng tersebut adalah ...",
+            options: ["15 cm³", "160 cm³", "1.500 cm³", "15.000 cm³"],
+            answer: 2,
+            exp: "Volume tabung = Luas alas × tinggi = 150 cm² × 10 cm = 1.500 cm³."
+          }
+        ],
+        ipa: [
+          {
+            tag: "IPAS • Tata Surya",
+            q: "Planet terbesar dalam sistem tata surya kita adalah ...",
+            options: ["Mars", "Saturnus", "Jupiter", "Uranus"],
+            answer: 2,
+            exp: "Jupiter adalah planet terbesar di tata surya yang sebagian besar tersusun atas gas."
+          },
+          {
+            tag: "IPAS • Rotasi & Revolusi Bumi",
+            q: "Terjadinya pergantian siang dan malam di bumi disebabkan oleh ...",
+            options: ["Revolusi bumi mengelilingi matahari", "Rotasi bumi pada porosnya", "Revolusi bulan mengelilingi bumi", "Gerhana matahari"],
+            answer: 1,
+            exp: "Rotasi bumi (perputaran bumi pada porosnya selama ±24 jam) menyebabkan pergantian siang dan malam."
+          },
+          {
+            tag: "IPAS • Rangkaian Listrik",
+            q: "Pada rangkaian listrik di rumah, lampu-lampu dipasang secara paralel agar ...",
+            options: [
+              "Hemat kabel listrik",
+              "Jika satu lampu mati, lampu lain tetap menyala",
+              "Nyala lampu menjadi redup",
+              "Arus listrik terputus semua"
+            ],
+            answer: 1,
+            exp: "Rangkaian paralel memiliki cabang arus sehingga kerusakan satu komponen tidak mematikan komponen lainnya."
+          },
+          {
+            tag: "IPAS • Adaptasi Tumbuhan",
+            q: "Kaktus memiliki daun berbentuk duri dan batang tebal berlapis lilin dengan tujuan ...",
+            options: [
+              "Mempercepat penguapan air",
+              "Mengurangi penguapan dan menyimpan cadangan air",
+              "Menarik serangga penyerbuk",
+              "Mengapung di permukaan air"
+            ],
+            answer: 1,
+            exp: "Kaktus hidup di daerah kering (xerofit) sehingga beradaptasi mengurangi penguapan air."
+          },
+          {
+            tag: "IPAS • Sejarah & ASEAN",
+            q: "Organisasi kerja sama negara-negara di kawasan Asia Tenggara disebut ...",
+            options: ["PBB", "ASEAN", "APEC", "OPEC"],
+            answer: 1,
+            exp: "ASEAN (Association of Southeast Asian Nations) didirikan pada 8 Agustus 1967 di Bangkok."
+          }
+        ],
+        inggris: [
+          {
+            tag: "Simple Past Tense",
+            q: "Yesterday, my family ... to Bandung by train.",
+            options: ["go", "goes", "went", "going"],
+            answer: 2,
+            exp: "Kata keterangan 'Yesterday' menandakan masa lampau (Past Tense), bentuk kedua dari 'go' adalah 'went'."
+          },
+          {
+            tag: "Future Tense",
+            q: "Next week, we ... visit our grandparents in the village.",
+            options: ["will", "did", "was", "were"],
+            answer: 0,
+            exp: "'Next week' (minggu depan) menyatakan rencana masa depan menggunakan 'will + verb 1'."
+          },
+          {
+            tag: "Reading Comprehension",
+            q: "'Komodo dragon is the largest living lizard in the world. It lives on Komodo Island, Indonesia.' Where does Komodo dragon live?",
+            options: ["In Sumatra", "On Komodo Island", "In Papua", "In Kalimantan"],
+            answer: 1,
+            exp: "Berdasarkan kalimat kedua teks: 'It lives on Komodo Island, Indonesia.'"
+          },
+          {
+            tag: "Imperative & Signs",
+            q: "Arti dari tanda peringatan 'Keep Quiet' di perpustakaan adalah ...",
+            options: ["Dilarang masuk", "Harap tenang", "Buang sampah di sini", "Hati-hati licin"],
+            answer: 1,
+            exp: "'Keep quiet' artinya harap tenang atau jangan berisik."
+          },
+          {
+            tag: "Question Words",
+            q: "... did you arrive at school this morning? At 06.45 a.m.",
+            options: ["Where", "Who", "What time", "Why"],
+            answer: 2,
+            exp: "Jawaban menunjukkan waktu (At 06.45 a.m.), sehingga kata tanya yang tepat adalah 'What time'."
+          }
+        ]
+      }
+    };
+
+    // Perbaikan kecil indeks jawaban soal Matematika Kelas 5 nomor 1 (9/10 adalah indeks 2)
+    QUESTION_BANK[5].matematika[0].answer = 2;
+
+    const SUBJECT_META = [
+      {
+        id: "matematika",
+        name: "Matematika",
+        icon: "📐",
+        color: "from-sky-400 to-blue-600",
+        bgLight: "bg-sky-50 border-sky-200",
+        desc: "Berhitung, pecahan, geometri, pengukuran, dan pemecahan masalah."
+      },
+      {
+        id: "ipa",
+        name: "IPA / IPAS",
+        icon: "🔬",
+        color: "from-emerald-400 to-teal-600",
+        bgLight: "bg-emerald-50 border-emerald-200",
+        desc: "Alam sekitar, makhluk hidup, energi, bumi, dan tata surya."
+      },
+      {
+        id: "inggris",
+        name: "Bahasa Inggris",
+        icon: "🌍",
+        color: "from-amber-400 to-orange-500",
+        bgLight: "bg-amber-50 border-amber-200",
+        desc: "Kosakata harian, percakapan dasar, tata bahasa, dan bacaan."
+      }
+    ];
+
+    // STATE APLIKASI
+    let selectedGrade = 1;
+    let selectedSubject = "matematika";
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let answered = false;
+    let totalStars = parseInt(localStorage.getItem("cerdas_sd_stars") || "0", 10);
+
+    // INISIALISASI HALAMAN
+    function init() {
+      updateStarsBadge();
+      renderGradeButtons();
+      renderSubjectCards();
+    }
+
+    function updateStarsBadge() {
+      document.getElementById("totalStarsBadge").textContent = totalStars;
+    }
+
+    function renderGradeButtons() {
+      const container = document.getElementById("gradeSelector");
+      container.innerHTML = "";
+      for (let g = 1; g <= 6; g++) {
+        const isSelected = g === selectedGrade;
+        const btn = document.createElement("button");
+        btn.onclick = () => selectGrade(g);
+        btn.className = isSelected
+          ? "btn-3d bg-sky-500 text-white font-display font-bold py-3.5 px-4 rounded-2xl text-base sm:text-lg ring-4 ring-sky-200"
+          : "bg-slate-50 hover:bg-sky-50 text-slate-700 border-2 border-slate-200 font-display font-bold py-3.5 px-4 rounded-2xl text-base sm:text-lg transition";
+        btn.innerHTML = `Kelas ${g}`;
+        container.appendChild(btn);
+      }
+      document.getElementById("selectedGradeLabel").textContent = `Kelas ${selectedGrade}`;
+      document.getElementById("faseBadge").textContent = QUESTION_BANK[selectedGrade].fase;
+    }
+
+    function selectGrade(grade) {
+      selectedGrade = grade;
+      renderGradeButtons();
+      renderSubjectCards();
+    }
+
+    function renderSubjectCards() {
+      const container = document.getElementById("subjectCards");
+      container.innerHTML = "";
+
+      SUBJECT_META.forEach((subj) => {
+        const questions = QUESTION_BANK[selectedGrade][subj.id] || [];
+        const subjTitle = subj.id === "ipa" && selectedGrade >= 3 ? "IPAS (Alam & Sosial)" : subj.name;
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl p-6 border-2 border-slate-100 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5";
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${subj.color} flex items-center justify-center text-3xl text-white shadow-sm">
+                ${subj.icon}
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full border ${subj.bgLight} text-slate-700">
+                ${questions.length} Soal
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800">${subjTitle}</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">${subj.desc}</p>
+          </div>
+          <button onclick="startQuiz('${subj.id}')" class="btn-3d w-full bg-gradient-to-r ${subj.color} text-white font-display font-bold py-3 rounded-2xl text-base">
+            Mulai Latihan ▶️
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // LOGIKA KUIS
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(subjectId) {
+      selectedSubject = subjectId;
+      const rawQuestions = QUESTION_BANK[selectedGrade][subjectId];
+      const shouldShuffle = document.getElementById("shuffleToggle").checked;
+
+      currentQuestions = shouldShuffle ? shuffleArray(rawQuestions) : [...rawQuestions];
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+
+      const meta = SUBJECT_META.find((s) => s.id === subjectId);
+      const subjLabel = subjectId === "ipa" && selectedGrade >= 3 ? "IPAS" : meta.name;
+
+      document.getElementById("quizSubjectIcon").textContent = meta.icon;
+      document.getElementById("quizTitle").textContent = `${subjLabel} • Kelas ${selectedGrade}`;
+      document.getElementById("quizTopicSubtitle").textContent = QUESTION_BANK[selectedGrade].fase;
+
+      switchView("quizView");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const qObj = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById("questionCounter").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("liveScore").textContent = score;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById("questionTag").textContent = qObj.tag;
+      document.getElementById("questionText").textContent = qObj.q;
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+      document.getElementById("nextBtn").classList.add("hidden");
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.onclick = () => checkAnswer(idx);
+        btn.id = `opt-${idx}`;
+        btn.className = "option-card w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 flex items-center gap-3.5 font-bold text-slate-700 text-base sm:text-lg";
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-display font-bold text-sky-600 shrink-0">
+            ${letters[idx]}
+          </span>
+          <span>${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const qObj = currentQuestions[currentIndex];
+      const isCorrect = selectedIndex === qObj.answer;
+      const pointPerQuestion = Math.round(100 / currentQuestions.length);
+
+      // Nonaktifkan semua tombol opsi & beri warna indikator
+      qObj.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${idx}`);
+        btn.disabled = true;
+        if (idx === qObj.answer) {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3.5 font-bold text-emerald-900 text-base sm:text-lg";
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 flex items-center gap-3.5 font-bold text-rose-900 text-base sm:text-lg";
+        } else {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 opacity-60 flex items-center gap-3.5 font-bold text-slate-500 text-base sm:text-lg";
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackHeader = document.getElementById("feedbackHeader");
+      const feedbackExplanation = document.getElementById("feedbackExplanation");
+
+      feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-900", "bg-amber-50", "border-amber-200", "text-amber-900");
+
+      if (isCorrect) {
+        correctCount++;
+        score = Math.min(100, correctCount * pointPerQuestion);
+        if (correctCount === currentQuestions.length) score = 100;
+        document.getElementById("liveScore").textContent = score;
+
+        feedbackBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+        feedbackHeader.innerHTML = "✅ Jawaban Kamu Benar!";
+      } else {
+        feedbackBox.classList.add("bg-amber-50", "border-amber-200", "text-amber-900");
+        feedbackHeader.innerHTML = "💡 Hampir Tepat! Yuk Cek Pembahasannya:";
+      }
+
+      feedbackExplanation.textContent = qObj.exp;
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? "Lihat Hasil Akhir 🏆" : "Soal Berikutnya ➡️";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = currentQuestions.length;
+      const wrongCount = total - correctCount;
+      const finalScore = Math.round((correctCount / total) * 100);
+
+      let earnedStars = 1;
+      let emoji = "👏";
+      let heading = "Bagus! Terus Berlatih Ya!";
+      if (finalScore >= 80) {
+        earnedStars = 3;
+        emoji = "🏆";
+        heading = "Luar Biasa! Nilai Sempurna!";
+      } else if (finalScore >= 60) {
+        earnedStars = 2;
+        emoji = "🌟";
+        heading = "Hebat! Kamu Sudah Paham!";
+      }
+
+      totalStars += earnedStars;
+      localStorage.setItem("cerdas_sd_stars", totalStars.toString());
+      updateStarsBadge();
+
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultHeading").textContent = heading;
+      document.getElementById("resultSubheading").textContent = `Latihan Kelas ${selectedGrade} selesai dikerjakan.`;
+      document.getElementById("starsDisplay").textContent = "⭐".repeat(earnedStars) + "☆".repeat(3 - earnedStars);
+      document.getElementById("finalScoreValue").textContent = finalScore;
+      document.getElementById("correctCountValue").textContent = correctCount;
+      document.getElementById("wrongCountValue").textContent = wrongCount;
+
+      switchView("resultView");
+    }
+
+    function retryQuiz() {
+      startQuiz(selectedSubject);
+    }
+
+    function goHome() {
+      switchView("homeView");
+    }
+
+    function switchView(viewId) {
+      ["homeView", "quizView", "resultView"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+
+      const homeBtn = document.getElementById("homeBtn");
+      if (viewId === "homeView") {
+        homeBtn.classList.add("hidden");
+      } else {
+        homeBtn.classList.remove("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    init();
+  </script>
+</body>
+</html>
