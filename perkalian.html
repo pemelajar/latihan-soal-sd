@@ -76,7 +76,6 @@
 
     <!-- VIEW 1: LEVEL SELECTION -->
     <section id="levelsView" class="space-y-8 animate-pop">
-      <!-- Hero -->
       <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
         <div class="relative z-10 max-w-2xl space-y-3">
           <span class="inline-block bg-white/20 backdrop-blur-sm text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
@@ -86,7 +85,7 @@
             Jago Perkalian Bertahap dari Konsep Dasar sampai Mahir
           </h1>
           <p class="text-amber-50 text-sm sm:text-base leading-relaxed">
-            Mulai dari mengenal arti kelompok sama banyak dan penjumlahan berulang, tabel perkalian 1–10, perkalian bersusun, hingga perkalian pecahan, desimal, dan soal cerita lanjutan.
+            Mulai dari mengenal arti kelompok sama banyak dan penjumlahan berulang dengan ilustrasi visual, tabel perkalian 1–10, perkalian bersusun, hingga perkalian pecahan, desimal, dan soal cerita lanjutan.
           </p>
         </div>
         <div class="hidden md:flex absolute right-8 bottom-4 text-8xl opacity-25 select-none">
@@ -94,7 +93,6 @@
         </div>
       </div>
 
-      <!-- Shuffle Option Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl px-5 py-3.5 border-2 border-amber-100 shadow-sm">
         <div class="text-sm font-bold text-slate-600">
           💡 Tips: Kerjakan berurutan dari <span class="text-orange-600">Level 1</span> jika masih membangun pemahaman dasar.
@@ -105,7 +103,6 @@
         </label>
       </div>
 
-      <!-- 4 Level Cards -->
       <div id="levelsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
@@ -142,6 +139,12 @@
           <h2 id="questionText" class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
             Pertanyaan...
           </h2>
+        </div>
+
+        <!-- Ilustrasi Visual Kelompok (Level 1) -->
+        <div id="visualGroupBox" class="hidden bg-amber-50/80 border-2 border-dashed border-amber-300 rounded-2xl p-4 sm:p-5 space-y-2">
+          <p id="visualSummaryText" class="text-xs sm:text-sm font-extrabold text-amber-800 text-center"></p>
+          <div id="visualGroupsContainer" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1"></div>
         </div>
 
         <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
@@ -205,6 +208,7 @@
   <script>
     // =========================================================================
     // BANK SOAL PERKALIAN BERTINGKAT: 4 LEVEL × 25 SOAL = 100 SOAL
+    // Level 1 dilengkapi properti 'visual': { groups, items, symbol }
     // =========================================================================
     const MULTIPLICATION_LEVELS = {
       1: {
@@ -216,31 +220,31 @@
         color: "from-emerald-400 to-teal-600",
         tagBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
         questions: [
-          { tag: "Arti Perkalian", q: "Ada 3 piring. Tiap piring berisi 2 kue. Kalimat perkalian yang tepat adalah ...", options: ["3 × 2", "2 × 3", "3 + 2", "3 - 2"], answer: 0, exp: "3 piring (3 kelompok) × 2 kue tiap piring = 3 × 2." },
-          { tag: "Penjumlahan Berulang", q: "Bentuk penjumlahan berulang dari 4 × 3 adalah ...", options: ["3 + 3 + 3 + 3", "4 + 4 + 4", "4 + 3 + 4 + 3", "4 + 4 + 4 + 4"], answer: 0, exp: "4 × 3 artinya ada 4 kali angka 3 dijumlahkan: 3 + 3 + 3 + 3 = 12." },
-          { tag: "Penjumlahan Berulang", q: "Bentuk penjumlahan berulang dari 2 × 6 adalah ...", options: ["6 + 6", "2 + 2 + 2 + 2 + 2 + 2", "2 + 6", "6 + 6 + 6"], answer: 0, exp: "2 × 6 artinya 2 kelompok berisi 6: 6 + 6 = 12." },
-          { tag: "Dari Penjumlahan ke Perkalian", q: "5 + 5 + 5 jika diubah menjadi bentuk perkalian adalah ...", options: ["3 × 5", "5 × 3", "3 × 3", "5 + 3"], answer: 0, exp: "Angka 5 dijumlahkan sebanyak 3 kali, sehingga ditulis 3 × 5." },
-          { tag: "Dari Penjumlahan ke Perkalian", q: "7 + 7 + 7 + 7 jika diubah menjadi bentuk perkalian adalah ...", options: ["4 × 7", "7 × 4", "4 + 7", "7 × 7"], answer: 0, exp: "Ada 4 kelompok masing-masing berisi 7, jadi 4 × 7." },
-          { tag: "Menghitung Kelompok", q: "Ada 2 keranjang. Setiap keranjang berisi 4 apel. Berapa jumlah seluruh apel?", options: ["6 apel", "8 apel", "10 apel", "12 apel"], answer: 1, exp: "2 × 4 = 4 + 4 = 8 apel." },
-          { tag: "Menghitung Kelompok", q: "Ada 5 kotak pensil. Tiap kotak berisi 2 pensil. Jumlah seluruh pensil adalah ...", options: ["7 pensil", "8 pensil", "10 pensil", "12 pensil"], answer: 2, exp: "5 × 2 = 2 + 2 + 2 + 2 + 2 = 10 pensil." },
-          { tag: "Makna Kelompok", q: "Kalimat '3 kelompok masing-masing 5 kelereng' sama artinya dengan ...", options: ["3 × 5", "5 × 5 × 5", "3 + 5", "15 ÷ 3"], answer: 0, exp: "3 kelompok × 5 kelereng = 3 × 5 (5 + 5 + 5 = 15)." },
-          { tag: "Perkalian dengan 1", q: "Hasil dari 1 × 6 adalah ...", options: ["0", "1", "6", "7"], answer: 2, exp: "1 kelompok berisi 6 benda sama dengan 6." },
-          { tag: "Perkalian dengan 1", q: "Hasil dari 8 × 1 adalah ...", options: ["1", "8", "9", "0"], answer: 1, exp: "8 kelompok masing-masing berisi 1 benda sama dengan 8." },
-          { tag: "Perkalian dengan 0", q: "Ada 4 mangkuk kosong. Tiap mangkuk berisi 0 permen. Jumlah permen seluruhnya adalah ...", options: ["0", "4", "1", "40"], answer: 0, exp: "4 × 0 = 0 + 0 + 0 + 0 = 0 (setiap bilangan dikali 0 hasilnya 0)." },
-          { tag: "Perkalian dengan 0", q: "Hasil dari 9 × 0 adalah ...", options: ["9", "0", "1", "19"], answer: 1, exp: "9 kelompok berisi 0 benda tetap bernilai 0." },
-          { tag: "Sifat Pertukaran", q: "Hasil 2 × 5 sama dengan hasil dari ...", options: ["5 × 2", "2 + 5", "5 - 2", "2 × 2"], answer: 0, exp: "2 × 5 = 10 dan 5 × 2 = 10. Hasilnya sama meski urutan kelompok ditukar." },
-          { tag: "Sifat Pertukaran", q: "3 × 4 dan 4 × 3 sama-sama menghasilkan ...", options: ["7", "12", "14", "16"], answer: 1, exp: "3 × 4 = 12 dan 4 × 3 = 12." },
-          { tag: "Menghitung Kelompok", q: "Ada 3 sepeda. Tiap sepeda memiliki 2 roda. Berapa jumlah semua roda sepeda?", options: ["5 roda", "6 roda", "8 roda", "9 roda"], answer: 1, exp: "3 sepeda × 2 roda = 2 + 2 + 2 = 6 roda." },
-          { tag: "Menghitung Kelompok", q: "Ada 4 kucing. Tiap kucing mempunyai 4 kaki. Jumlah seluruh kaki kucing adalah ...", options: ["8 kaki", "12 kaki", "16 kaki", "20 kaki"], answer: 2, exp: "4 × 4 = 4 + 4 + 4 + 4 = 16 kaki." },
-          { tag: "Dari Penjumlahan ke Perkalian", q: "3 + 3 + 3 + 3 + 3 jika ditulis sebagai perkalian adalah ...", options: ["5 × 3", "3 × 5", "5 + 3", "3 × 3"], answer: 0, exp: "Angka 3 muncul 5 kali, jadi 5 × 3 = 15." },
-          { tag: "Penjumlahan Berulang", q: "2 × 4 sama dengan ...", options: ["4 + 4", "2 + 2", "4 + 4 + 4 + 4", "2 + 4"], answer: 0, exp: "2 × 4 berarti 4 dijumlahkan sebanyak 2 kali: 4 + 4 = 8." },
-          { tag: "Arti Perkalian", q: "Rani menata 6 baris kursi. Tiap baris ada 2 kursi. Kalimat perkaliannya adalah ...", options: ["6 × 2", "2 × 6", "6 + 2", "6 - 2"], answer: 0, exp: "6 baris (6 kelompok) × 2 kursi = 6 × 2." },
-          { tag: "Menghitung Kelompok", q: "Ada 2 kantong. Tiap kantong berisi 5 jeruk. Berapa banyak jeruk semuanya?", options: ["7 jeruk", "10 jeruk", "12 jeruk", "25 jeruk"], answer: 1, exp: "2 × 5 = 5 + 5 = 10 jeruk." },
-          { tag: "Penjumlahan Berulang", q: "3 × 2 sama dengan ...", options: ["2 + 2 + 2", "3 + 3", "2 + 3", "3 + 2 + 3"], answer: 0, exp: "3 × 2 artinya 2 dijumlahkan 3 kali: 2 + 2 + 2 = 6." },
-          { tag: "Dari Penjumlahan ke Perkalian", q: "8 + 8 sama dengan ...", options: ["2 × 8", "8 × 8", "2 + 8", "8 × 1"], answer: 0, exp: "Angka 8 ada 2 kali, jadi 2 × 8 = 16." },
-          { tag: "Menghitung Kelompok", q: "Ada 4 vas bunga. Setiap vas berisi 3 tangkai bunga. Total tangkai bunga adalah ...", options: ["7 tangkai", "10 tangkai", "12 tangkai", "15 tangkai"], answer: 2, exp: "4 × 3 = 3 + 3 + 3 + 3 = 12 tangkai." },
-          { tag: "Perkalian dengan 1", q: "1 × 10 sama dengan ...", options: ["1", "10", "11", "0"], answer: 1, exp: "1 kelompok berisi 10 sama dengan 10." },
-          { tag: "Perkalian dengan 0", q: "0 × 7 sama dengan ...", options: ["7", "0", "1", "70"], answer: 1, exp: "0 kelompok benda tetap berjumlah 0." }
+          { tag: "Arti Perkalian", q: "Ada 3 piring. Tiap piring berisi 2 kue. Kalimat perkalian yang tepat adalah ...", visual: { groups: 3, items: 2, symbol: "🍪" }, options: ["3 × 2", "2 × 3", "3 + 2", "3 - 2"], answer: 0, exp: "3 piring (3 kelompok) × 2 kue tiap piring = 3 × 2." },
+          { tag: "Penjumlahan Berulang", q: "Bentuk penjumlahan berulang dari 4 × 3 adalah ...", visual: { groups: 4, items: 3, symbol: "●" }, options: ["3 + 3 + 3 + 3", "4 + 4 + 4", "4 + 3 + 4 + 3", "4 + 4 + 4 + 4"], answer: 0, exp: "4 × 3 artinya ada 4 kali angka 3 dijumlahkan: 3 + 3 + 3 + 3 = 12." },
+          { tag: "Penjumlahan Berulang", q: "Bentuk penjumlahan berulang dari 2 × 6 adalah ...", visual: { groups: 2, items: 6, symbol: "●" }, options: ["6 + 6", "2 + 2 + 2 + 2 + 2 + 2", "2 + 6", "6 + 6 + 6"], answer: 0, exp: "2 × 6 artinya 2 kelompok berisi 6: 6 + 6 = 12." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "5 + 5 + 5 jika diubah menjadi bentuk perkalian adalah ...", visual: { groups: 3, items: 5, symbol: "●" }, options: ["3 × 5", "5 × 3", "3 × 3", "5 + 3"], answer: 0, exp: "Angka 5 dijumlahkan sebanyak 3 kali, sehingga ditulis 3 × 5." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "7 + 7 + 7 + 7 jika diubah menjadi bentuk perkalian adalah ...", visual: { groups: 4, items: 7, symbol: "●" }, options: ["4 × 7", "7 × 4", "4 + 7", "7 × 7"], answer: 0, exp: "Ada 4 kelompok masing-masing berisi 7, jadi 4 × 7." },
+          { tag: "Menghitung Kelompok", q: "Ada 2 keranjang. Setiap keranjang berisi 4 apel. Berapa jumlah seluruh apel?", visual: { groups: 2, items: 4, symbol: "🍎" }, options: ["6 apel", "8 apel", "10 apel", "12 apel"], answer: 1, exp: "2 × 4 = 4 + 4 = 8 apel." },
+          { tag: "Menghitung Kelompok", q: "Ada 5 kotak pensil. Tiap kotak berisi 2 pensil. Jumlah seluruh pensil adalah ...", visual: { groups: 5, items: 2, symbol: "✏️" }, options: ["7 pensil", "8 pensil", "10 pensil", "12 pensil"], answer: 2, exp: "5 × 2 = 2 + 2 + 2 + 2 + 2 = 10 pensil." },
+          { tag: "Makna Kelompok", q: "Kalimat '3 kelompok masing-masing 5 kelereng' sama artinya dengan ...", visual: { groups: 3, items: 5, symbol: "●" }, options: ["3 × 5", "5 × 5 × 5", "3 + 5", "15 ÷ 3"], answer: 0, exp: "3 kelompok × 5 kelereng = 3 × 5 (5 + 5 + 5 = 15)." },
+          { tag: "Perkalian dengan 1", q: "Hasil dari 1 × 6 adalah ...", visual: { groups: 1, items: 6, symbol: "⭐" }, options: ["0", "1", "6", "7"], answer: 2, exp: "1 kelompok berisi 6 benda sama dengan 6." },
+          { tag: "Perkalian dengan 1", q: "Hasil dari 8 × 1 adalah ...", visual: { groups: 8, items: 1, symbol: "●" }, options: ["1", "8", "9", "0"], answer: 1, exp: "8 kelompok masing-masing berisi 1 benda sama dengan 8." },
+          { tag: "Perkalian dengan 0", q: "Ada 4 mangkuk kosong. Tiap mangkuk berisi 0 permen. Jumlah permen seluruhnya adalah ...", visual: { groups: 4, items: 0, symbol: "🍬" }, options: ["0", "4", "1", "40"], answer: 0, exp: "4 × 0 = 0 + 0 + 0 + 0 = 0 (setiap bilangan dikali 0 hasilnya 0)." },
+          { tag: "Perkalian dengan 0", q: "Hasil dari 9 × 0 adalah ...", visual: { groups: 9, items: 0, symbol: "●" }, options: ["9", "0", "1", "19"], answer: 1, exp: "9 kelompok berisi 0 benda tetap bernilai 0." },
+          { tag: "Sifat Pertukaran", q: "Hasil 2 × 5 sama dengan hasil dari ...", visual: { groups: 2, items: 5, symbol: "●" }, options: ["5 × 2", "2 + 5", "5 - 2", "2 × 2"], answer: 0, exp: "2 × 5 = 10 dan 5 × 2 = 10. Hasilnya sama meski urutan kelompok ditukar." },
+          { tag: "Sifat Pertukaran", q: "3 × 4 dan 4 × 3 sama-sama menghasilkan ...", visual: { groups: 3, items: 4, symbol: "●" }, options: ["7", "12", "14", "16"], answer: 1, exp: "3 × 4 = 12 dan 4 × 3 = 12." },
+          { tag: "Menghitung Kelompok", q: "Ada 3 sepeda. Tiap sepeda memiliki 2 roda. Berapa jumlah semua roda sepeda?", visual: { groups: 3, items: 2, symbol: "🛞" }, options: ["5 roda", "6 roda", "8 roda", "9 roda"], answer: 1, exp: "3 sepeda × 2 roda = 2 + 2 + 2 = 6 roda." },
+          { tag: "Menghitung Kelompok", q: "Ada 4 kucing. Tiap kucing mempunyai 4 kaki. Jumlah seluruh kaki kucing adalah ...", visual: { groups: 4, items: 4, symbol: "🐾" }, options: ["8 kaki", "12 kaki", "16 kaki", "20 kaki"], answer: 2, exp: "4 × 4 = 4 + 4 + 4 + 4 = 16 kaki." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "3 + 3 + 3 + 3 + 3 jika ditulis sebagai perkalian adalah ...", visual: { groups: 5, items: 3, symbol: "●" }, options: ["5 × 3", "3 × 5", "5 + 3", "3 × 3"], answer: 0, exp: "Angka 3 muncul 5 kali, jadi 5 × 3 = 15." },
+          { tag: "Penjumlahan Berulang", q: "2 × 4 sama dengan ...", visual: { groups: 2, items: 4, symbol: "●" }, options: ["4 + 4", "2 + 2", "4 + 4 + 4 + 4", "2 + 4"], answer: 0, exp: "2 × 4 berarti 4 dijumlahkan sebanyak 2 kali: 4 + 4 = 8." },
+          { tag: "Arti Perkalian", q: "Rani menata 6 baris kursi. Tiap baris ada 2 kursi. Kalimat perkaliannya adalah ...", visual: { groups: 6, items: 2, symbol: "🪑" }, options: ["6 × 2", "2 × 6", "6 + 2", "6 - 2"], answer: 0, exp: "6 baris (6 kelompok) × 2 kursi = 6 × 2." },
+          { tag: "Menghitung Kelompok", q: "Ada 2 kantong. Tiap kantong berisi 5 jeruk. Berapa banyak jeruk semuanya?", visual: { groups: 2, items: 5, symbol: "🍊" }, options: ["7 jeruk", "10 jeruk", "12 jeruk", "25 jeruk"], answer: 1, exp: "2 × 5 = 5 + 5 = 10 jeruk." },
+          { tag: "Penjumlahan Berulang", q: "3 × 2 sama dengan ...", visual: { groups: 3, items: 2, symbol: "●" }, options: ["2 + 2 + 2", "3 + 3", "2 + 3", "3 + 2 + 3"], answer: 0, exp: "3 × 2 artinya 2 dijumlahkan 3 kali: 2 + 2 + 2 = 6." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "8 + 8 sama dengan ...", visual: { groups: 2, items: 8, symbol: "●" }, options: ["2 × 8", "8 × 8", "2 + 8", "8 × 1"], answer: 0, exp: "Angka 8 ada 2 kali, jadi 2 × 8 = 16." },
+          { tag: "Menghitung Kelompok", q: "Ada 4 vas bunga. Setiap vas berisi 3 tangkai bunga. Total tangkai bunga adalah ...", visual: { groups: 4, items: 3, symbol: "🌷" }, options: ["7 tangkai", "10 tangkai", "12 tangkai", "15 tangkai"], answer: 2, exp: "4 × 3 = 3 + 3 + 3 + 3 = 12 tangkai." },
+          { tag: "Perkalian dengan 1", q: "1 × 10 sama dengan ...", visual: { groups: 1, items: 10, symbol: "●" }, options: ["1", "10", "11", "0"], answer: 1, exp: "1 kelompok berisi 10 sama dengan 10." },
+          { tag: "Perkalian dengan 0", q: "0 × 7 sama dengan ...", visual: { groups: 7, items: 0, symbol: "●" }, options: ["7", "0", "1", "70"], answer: 1, exp: "0 kelompok benda tetap berjumlah 0." }
         ]
       },
 
@@ -444,6 +448,55 @@
       renderQuestion();
     }
 
+    function renderVisualGroup(qObj) {
+      const box = document.getElementById("visualGroupBox");
+      const container = document.getElementById("visualGroupsContainer");
+      const summary = document.getElementById("visualSummaryText");
+
+      if (!qObj.visual) {
+        box.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+
+      const { groups, items, symbol = "●" } = qObj.visual;
+      box.classList.remove("hidden");
+      summary.textContent = `Ilustrasi: ${groups} kelompok × ${items} isi tiap kelompok`;
+      container.innerHTML = "";
+
+      for (let g = 0; g < groups; g++) {
+        const groupEl = document.createElement("div");
+        groupEl.className = "bg-white border-2 border-amber-200 rounded-2xl px-3.5 py-3 min-w-[78px] min-h-[70px] flex flex-col items-center justify-center gap-1.5 shadow-sm";
+
+        const itemsRow = document.createElement("div");
+        itemsRow.className = "flex flex-wrap items-center justify-center gap-1.5 max-w-[116px]";
+
+        if (items === 0) {
+          const emptyLabel = document.createElement("span");
+          emptyLabel.className = "text-xs font-bold text-slate-400 italic";
+          emptyLabel.textContent = "kosong (0)";
+          itemsRow.appendChild(emptyLabel);
+        } else {
+          for (let i = 0; i < items; i++) {
+            const itemEl = document.createElement("span");
+            itemEl.className = symbol === "●"
+              ? "inline-block w-3.5 h-3.5 rounded-full bg-orange-500"
+              : "text-xl leading-none select-none";
+            if (symbol !== "●") itemEl.textContent = symbol;
+            itemsRow.appendChild(itemEl);
+          }
+        }
+
+        const labelEl = document.createElement("span");
+        labelEl.className = "text-[11px] font-extrabold text-amber-700";
+        labelEl.textContent = `Kelompok ${g + 1}`;
+
+        groupEl.appendChild(itemsRow);
+        groupEl.appendChild(labelEl);
+        container.appendChild(groupEl);
+      }
+    }
+
     function renderQuestion() {
       answered = false;
       const qObj = currentQuestions[currentIndex];
@@ -455,6 +508,8 @@
 
       document.getElementById("questionTag").textContent = qObj.tag;
       document.getElementById("questionText").textContent = qObj.q;
+
+      renderVisualGroup(qObj);
 
       document.getElementById("feedbackBox").classList.add("hidden");
       document.getElementById("nextBtn").classList.add("hidden");
