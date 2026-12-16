@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Perkalian CerdasSD - Konsep Dasar hingga Advanced (100 Soal)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fffbeb;
+      background-image: radial-gradient(#fde68a 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+    }
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- Navbar -->
+  <header class="bg-white/95 backdrop-blur-md border-b-2 border-amber-100 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="flex items-center gap-2 text-left group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-xl font-bold shadow-md group-hover:rotate-6 transition-transform">
+            ✖️
+          </div>
+          <div>
+            <span class="font-display text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">Lab Perkalian <span class="text-orange-500">SD</span></span>
+            <p class="text-[11px] font-bold text-slate-400 -mt-1">Dasar • Fakta • Bersusun • Advanced</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-extrabold text-amber-700">
+          <span>🏆 Total Bintang:</span>
+          <span id="totalStarsBadge">0</span>
+        </div>
+        <a href="./index.html" class="bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+          🏠 Menu Utama
+        </a>
+        <button id="backLevelsBtn" onclick="goToLevels()" class="hidden bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+          📊 Pilih Level
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- VIEW 1: LEVEL SELECTION -->
+    <section id="levelsView" class="space-y-8 animate-pop">
+      <!-- Hero -->
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl space-y-3">
+          <span class="inline-block bg-white/20 backdrop-blur-sm text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+            🎯 4 Tingkatan • 100 Soal Terstruktur
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold leading-tight">
+            Jago Perkalian Bertahap dari Konsep Dasar sampai Mahir
+          </h1>
+          <p class="text-amber-50 text-sm sm:text-base leading-relaxed">
+            Mulai dari mengenal arti kelompok sama banyak dan penjumlahan berulang, tabel perkalian 1–10, perkalian bersusun, hingga perkalian pecahan, desimal, dan soal cerita lanjutan.
+          </p>
+        </div>
+        <div class="hidden md:flex absolute right-8 bottom-4 text-8xl opacity-25 select-none">
+          🧮✖️✨
+        </div>
+      </div>
+
+      <!-- Shuffle Option Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl px-5 py-3.5 border-2 border-amber-100 shadow-sm">
+        <div class="text-sm font-bold text-slate-600">
+          💡 Tips: Kerjakan berurutan dari <span class="text-orange-600">Level 1</span> jika masih membangun pemahaman dasar.
+        </div>
+        <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
+          <input type="checkbox" id="shuffleToggle" checked class="accent-orange-500 w-4 h-4 rounded" />
+          <span>Acak Soal & Pilihan Jawaban</span>
+        </label>
+      </div>
+
+      <!-- 4 Level Cards -->
+      <div id="levelsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- VIEW 2: QUIZ VIEW -->
+    <section id="quizView" class="hidden max-w-3xl mx-auto space-y-6 animate-pop">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-amber-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="quizLevelIcon" class="text-2xl">🌱</span>
+          <div>
+            <h3 id="quizLevelTitle" class="font-bold text-slate-800 text-base sm:text-lg leading-tight">Level 1 • Konsep Dasar</h3>
+            <p id="quizLevelDesc" class="text-xs text-slate-500 font-semibold">Kelompok sama banyak & penjumlahan berulang</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span class="bg-orange-50 text-orange-700 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-orange-200">
+            Soal <span id="questionCounter">1 / 25</span>
+          </span>
+          <span class="bg-amber-50 text-amber-700 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-amber-200">
+            Skor: <span id="liveScore">0</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="w-full bg-amber-100 h-3 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-r from-amber-400 to-orange-500 h-full transition-all duration-300" style="width: 4%"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-amber-100 space-y-6">
+        <div class="space-y-2">
+          <span id="questionTag" class="inline-block bg-orange-50 text-orange-700 text-xs font-extrabold px-3 py-1 rounded-lg">
+            Subtopik
+          </span>
+          <h2 id="questionText" class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+            Pertanyaan...
+          </h2>
+        </div>
+
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
+
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-2 animate-pop">
+          <div class="flex items-center gap-2 font-display font-bold text-lg" id="feedbackHeader"></div>
+          <p id="feedbackExplanation" class="text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button id="nextBtn" onclick="nextQuestion()" class="hidden btn-3d bg-orange-500 hover:bg-orange-600 text-white font-display font-bold text-base sm:text-lg px-7 py-3 rounded-2xl">
+            Soal Berikutnya ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULT VIEW -->
+    <section id="resultView" class="hidden max-w-xl mx-auto text-center animate-pop">
+      <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border-2 border-amber-100 space-y-6">
+        <div id="resultEmoji" class="text-6xl sm:text-7xl">🏆</div>
+        <div class="space-y-1">
+          <h2 id="resultHeading" class="text-2xl sm:text-3xl font-bold text-slate-800">Keren Sekali!</h2>
+          <p id="resultSubheading" class="text-slate-500 font-semibold text-sm sm:text-base">Latihan perkalian selesai dikerjakan.</p>
+        </div>
+
+        <div id="starsDisplay" class="flex justify-center gap-3 text-4xl sm:text-5xl py-2">⭐⭐⭐</div>
+
+        <div class="grid grid-cols-3 gap-3 bg-amber-50/70 p-4 rounded-2xl border border-amber-200">
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase">Nilai</p>
+            <p id="finalScoreValue" class="font-display text-2xl sm:text-3xl font-bold text-orange-600">100</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase">Benar</p>
+            <p id="correctCountValue" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600">25</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase">Salah</p>
+            <p id="wrongCountValue" class="font-display text-2xl sm:text-3xl font-bold text-rose-500">0</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button onclick="retryLevel()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold px-6 py-3.5 rounded-2xl">
+            🔄 Ulangi Level Ini
+          </button>
+          <button onclick="goToLevels()" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-display font-bold px-6 py-3.5 rounded-2xl">
+            📊 Pilih Level Lain
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 text-xs font-semibold text-slate-400">
+    Lab Perkalian CerdasSD • Kurikulum Merdeka (Konsep Dasar → Fakta → Bersusun → Advanced)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL PERKALIAN BERTINGKAT: 4 LEVEL × 25 SOAL = 100 SOAL
+    // =========================================================================
+    const MULTIPLICATION_LEVELS = {
+      1: {
+        id: 1,
+        icon: "🌱",
+        badge: "Level 1 • Konsep Dasar (Fase A)",
+        title: "Kelompok Sama Banyak & Penjumlahan Berulang",
+        desc: "Memahami arti 'a × b' sebagai 'a kelompok berisi b', penjumlahan berulang, serta sifat perkalian dengan 0 dan 1.",
+        color: "from-emerald-400 to-teal-600",
+        tagBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        questions: [
+          { tag: "Arti Perkalian", q: "Ada 3 piring. Tiap piring berisi 2 kue. Kalimat perkalian yang tepat adalah ...", options: ["3 × 2", "2 × 3", "3 + 2", "3 - 2"], answer: 0, exp: "3 piring (3 kelompok) × 2 kue tiap piring = 3 × 2." },
+          { tag: "Penjumlahan Berulang", q: "Bentuk penjumlahan berulang dari 4 × 3 adalah ...", options: ["3 + 3 + 3 + 3", "4 + 4 + 4", "4 + 3 + 4 + 3", "4 + 4 + 4 + 4"], answer: 0, exp: "4 × 3 artinya ada 4 kali angka 3 dijumlahkan: 3 + 3 + 3 + 3 = 12." },
+          { tag: "Penjumlahan Berulang", q: "Bentuk penjumlahan berulang dari 2 × 6 adalah ...", options: ["6 + 6", "2 + 2 + 2 + 2 + 2 + 2", "2 + 6", "6 + 6 + 6"], answer: 0, exp: "2 × 6 artinya 2 kelompok berisi 6: 6 + 6 = 12." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "5 + 5 + 5 jika diubah menjadi bentuk perkalian adalah ...", options: ["3 × 5", "5 × 3", "3 × 3", "5 + 3"], answer: 0, exp: "Angka 5 dijumlahkan sebanyak 3 kali, sehingga ditulis 3 × 5." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "7 + 7 + 7 + 7 jika diubah menjadi bentuk perkalian adalah ...", options: ["4 × 7", "7 × 4", "4 + 7", "7 × 7"], answer: 0, exp: "Ada 4 kelompok masing-masing berisi 7, jadi 4 × 7." },
+          { tag: "Menghitung Kelompok", q: "Ada 2 keranjang. Setiap keranjang berisi 4 apel. Berapa jumlah seluruh apel?", options: ["6 apel", "8 apel", "10 apel", "12 apel"], answer: 1, exp: "2 × 4 = 4 + 4 = 8 apel." },
+          { tag: "Menghitung Kelompok", q: "Ada 5 kotak pensil. Tiap kotak berisi 2 pensil. Jumlah seluruh pensil adalah ...", options: ["7 pensil", "8 pensil", "10 pensil", "12 pensil"], answer: 2, exp: "5 × 2 = 2 + 2 + 2 + 2 + 2 = 10 pensil." },
+          { tag: "Makna Kelompok", q: "Kalimat '3 kelompok masing-masing 5 kelereng' sama artinya dengan ...", options: ["3 × 5", "5 × 5 × 5", "3 + 5", "15 ÷ 3"], answer: 0, exp: "3 kelompok × 5 kelereng = 3 × 5 (5 + 5 + 5 = 15)." },
+          { tag: "Perkalian dengan 1", q: "Hasil dari 1 × 6 adalah ...", options: ["0", "1", "6", "7"], answer: 2, exp: "1 kelompok berisi 6 benda sama dengan 6." },
+          { tag: "Perkalian dengan 1", q: "Hasil dari 8 × 1 adalah ...", options: ["1", "8", "9", "0"], answer: 1, exp: "8 kelompok masing-masing berisi 1 benda sama dengan 8." },
+          { tag: "Perkalian dengan 0", q: "Ada 4 mangkuk kosong. Tiap mangkuk berisi 0 permen. Jumlah permen seluruhnya adalah ...", options: ["0", "4", "1", "40"], answer: 0, exp: "4 × 0 = 0 + 0 + 0 + 0 = 0 (setiap bilangan dikali 0 hasilnya 0)." },
+          { tag: "Perkalian dengan 0", q: "Hasil dari 9 × 0 adalah ...", options: ["9", "0", "1", "19"], answer: 1, exp: "9 kelompok berisi 0 benda tetap bernilai 0." },
+          { tag: "Sifat Pertukaran", q: "Hasil 2 × 5 sama dengan hasil dari ...", options: ["5 × 2", "2 + 5", "5 - 2", "2 × 2"], answer: 0, exp: "2 × 5 = 10 dan 5 × 2 = 10. Hasilnya sama meski urutan kelompok ditukar." },
+          { tag: "Sifat Pertukaran", q: "3 × 4 dan 4 × 3 sama-sama menghasilkan ...", options: ["7", "12", "14", "16"], answer: 1, exp: "3 × 4 = 12 dan 4 × 3 = 12." },
+          { tag: "Menghitung Kelompok", q: "Ada 3 sepeda. Tiap sepeda memiliki 2 roda. Berapa jumlah semua roda sepeda?", options: ["5 roda", "6 roda", "8 roda", "9 roda"], answer: 1, exp: "3 sepeda × 2 roda = 2 + 2 + 2 = 6 roda." },
+          { tag: "Menghitung Kelompok", q: "Ada 4 kucing. Tiap kucing mempunyai 4 kaki. Jumlah seluruh kaki kucing adalah ...", options: ["8 kaki", "12 kaki", "16 kaki", "20 kaki"], answer: 2, exp: "4 × 4 = 4 + 4 + 4 + 4 = 16 kaki." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "3 + 3 + 3 + 3 + 3 jika ditulis sebagai perkalian adalah ...", options: ["5 × 3", "3 × 5", "5 + 3", "3 × 3"], answer: 0, exp: "Angka 3 muncul 5 kali, jadi 5 × 3 = 15." },
+          { tag: "Penjumlahan Berulang", q: "2 × 4 sama dengan ...", options: ["4 + 4", "2 + 2", "4 + 4 + 4 + 4", "2 + 4"], answer: 0, exp: "2 × 4 berarti 4 dijumlahkan sebanyak 2 kali: 4 + 4 = 8." },
+          { tag: "Arti Perkalian", q: "Rani menata 6 baris kursi. Tiap baris ada 2 kursi. Kalimat perkaliannya adalah ...", options: ["6 × 2", "2 × 6", "6 + 2", "6 - 2"], answer: 0, exp: "6 baris (6 kelompok) × 2 kursi = 6 × 2." },
+          { tag: "Menghitung Kelompok", q: "Ada 2 kantong. Tiap kantong berisi 5 jeruk. Berapa banyak jeruk semuanya?", options: ["7 jeruk", "10 jeruk", "12 jeruk", "25 jeruk"], answer: 1, exp: "2 × 5 = 5 + 5 = 10 jeruk." },
+          { tag: "Penjumlahan Berulang", q: "3 × 2 sama dengan ...", options: ["2 + 2 + 2", "3 + 3", "2 + 3", "3 + 2 + 3"], answer: 0, exp: "3 × 2 artinya 2 dijumlahkan 3 kali: 2 + 2 + 2 = 6." },
+          { tag: "Dari Penjumlahan ke Perkalian", q: "8 + 8 sama dengan ...", options: ["2 × 8", "8 × 8", "2 + 8", "8 × 1"], answer: 0, exp: "Angka 8 ada 2 kali, jadi 2 × 8 = 16." },
+          { tag: "Menghitung Kelompok", q: "Ada 4 vas bunga. Setiap vas berisi 3 tangkai bunga. Total tangkai bunga adalah ...", options: ["7 tangkai", "10 tangkai", "12 tangkai", "15 tangkai"], answer: 2, exp: "4 × 3 = 3 + 3 + 3 + 3 = 12 tangkai." },
+          { tag: "Perkalian dengan 1", q: "1 × 10 sama dengan ...", options: ["1", "10", "11", "0"], answer: 1, exp: "1 kelompok berisi 10 sama dengan 10." },
+          { tag: "Perkalian dengan 0", q: "0 × 7 sama dengan ...", options: ["7", "0", "1", "70"], answer: 1, exp: "0 kelompok benda tetap berjumlah 0." }
+        ]
+      },
+
+      2: {
+        id: 2,
+        icon: "⚡",
+        badge: "Level 2 • Fakta Perkalian 1–10 (Fase A–B)",
+        title: "Tabel Perkalian & Kelipatan Dasar",
+        desc: "Melatih ketepatan dan kecepatan fakta perkalian 1 sampai 10 serta hubungan kelipatan bilangan.",
+        color: "from-sky-400 to-blue-600",
+        tagBg: "bg-sky-50 text-sky-700 border-sky-200",
+        questions: [
+          { tag: "Tabel 3", q: "3 × 7 = ...", options: ["18", "21", "24", "27"], answer: 1, exp: "3 × 7 = 21." },
+          { tag: "Tabel 4", q: "4 × 6 = ...", options: ["20", "22", "24", "28"], answer: 2, exp: "4 × 6 = 24." },
+          { tag: "Tabel 5", q: "5 × 8 = ...", options: ["35", "40", "45", "50"], answer: 1, exp: "5 × 8 = 40." },
+          { tag: "Tabel 6", q: "6 × 6 = ...", options: ["30", "32", "36", "42"], answer: 2, exp: "6 × 6 = 36." },
+          { tag: "Tabel 7", q: "7 × 4 = ...", options: ["24", "26", "28", "32"], answer: 2, exp: "7 × 4 = 28." },
+          { tag: "Tabel 8", q: "8 × 5 = ...", options: ["36", "40", "44", "48"], answer: 1, exp: "8 × 5 = 40." },
+          { tag: "Tabel 9", q: "9 × 3 = ...", options: ["21", "24", "27", "36"], answer: 2, exp: "9 × 3 = 27." },
+          { tag: "Tabel 7", q: "7 × 7 = ...", options: ["42", "49", "56", "63"], answer: 1, exp: "7 × 7 = 49." },
+          { tag: "Tabel 8", q: "8 × 8 = ...", options: ["56", "64", "72", "80"], answer: 1, exp: "8 × 8 = 64." },
+          { tag: "Tabel 9", q: "9 × 6 = ...", options: ["45", "54", "63", "72"], answer: 1, exp: "9 × 6 = 54." },
+          { tag: "Bilangan Rumpang", q: "6 × ... = 42", options: ["6", "7", "8", "9"], answer: 1, exp: "6 × 7 = 42." },
+          { tag: "Bilangan Rumpang", q: "... × 8 = 56", options: ["6", "7", "8", "9"], answer: 1, exp: "7 × 8 = 56." },
+          { tag: "Bilangan Rumpang", q: "9 × ... = 81", options: ["7", "8", "9", "10"], answer: 2, exp: "9 × 9 = 81." },
+          { tag: "Tabel 10", q: "7 × 10 = ...", options: ["17", "70", "77", "107"], answer: 1, exp: "7 × 10 = 70." },
+          { tag: "Tabel 6", q: "6 × 9 = ...", options: ["48", "54", "60", "64"], answer: 1, exp: "6 × 9 = 54." },
+          { tag: "Tabel 4", q: "4 × 9 = ...", options: ["32", "36", "40", "44"], answer: 1, exp: "4 × 9 = 36." },
+          { tag: "Tabel 3", q: "3 × 9 = ...", options: ["18", "24", "27", "30"], answer: 2, exp: "3 × 9 = 27." },
+          { tag: "Tabel 8", q: "8 × 7 = ...", options: ["48", "54", "56", "64"], answer: 2, exp: "8 × 7 = 56." },
+          { tag: "Tabel 5", q: "5 × 9 = ...", options: ["40", "45", "50", "55"], answer: 1, exp: "5 × 9 = 45." },
+          { tag: "Bilangan Rumpang", q: "4 × ... = 32", options: ["6", "7", "8", "9"], answer: 2, exp: "4 × 8 = 32." },
+          { tag: "Tabel 7", q: "7 × 6 = ...", options: ["36", "42", "48", "49"], answer: 1, exp: "7 × 6 = 42." },
+          { tag: "Tabel 9", q: "9 × 8 = ...", options: ["64", "72", "81", "88"], answer: 1, exp: "9 × 8 = 72." },
+          { tag: "Tabel 6", q: "6 × 8 = ...", options: ["42", "46", "48", "54"], answer: 2, exp: "6 × 8 = 48." },
+          { tag: "Tabel 10", q: "10 × 10 = ...", options: ["20", "100", "110", "1.000"], answer: 1, exp: "10 × 10 = 100." },
+          { tag: "Bilangan Rumpang", q: "5 × ... = 35", options: ["5", "6", "7", "8"], answer: 2, exp: "5 × 7 = 35." }
+        ]
+      },
+
+      3: {
+        id: 3,
+        icon: "🧱",
+        badge: "Level 3 • Perkalian Bersusun & Puluhan (Fase B–C)",
+        title: "Puluhan, Ratusan & Perkalian Bersusun",
+        desc: "Mengalikan bilangan dua angka dan tiga angka dengan teknik bersusun serta kelipatan 10 dan 100.",
+        color: "from-indigo-500 to-purple-600",
+        tagBg: "bg-indigo-50 text-indigo-700 border-indigo-200",
+        questions: [
+          { tag: "Kelipatan 10", q: "14 × 10 = ...", options: ["24", "104", "140", "1.400"], answer: 2, exp: "14 × 10 = 140." },
+          { tag: "Kelipatan 100", q: "6 × 100 = ...", options: ["106", "600", "6.000", "60"], answer: 1, exp: "6 × 100 = 600." },
+          { tag: "2 Angka × 1 Angka", q: "23 × 3 = ...", options: ["63", "66", "69", "79"], answer: 2, exp: "(20 × 3) + (3 × 3) = 60 + 9 = 69." },
+          { tag: "2 Angka × 1 Angka", q: "34 × 4 = ...", options: ["126", "132", "136", "146"], answer: 2, exp: "(30 × 4) + (4 × 4) = 120 + 16 = 136." },
+          { tag: "2 Angka × 1 Angka", q: "45 × 2 = ...", options: ["80", "85", "90", "95"], answer: 2, exp: "45 × 2 = 90." },
+          { tag: "2 Angka × 1 Angka", q: "18 × 5 = ...", options: ["80", "85", "90", "95"], answer: 2, exp: "(10 × 5) + (8 × 5) = 50 + 40 = 90." },
+          { tag: "2 Angka × 1 Angka", q: "56 × 3 = ...", options: ["158", "168", "178", "188"], answer: 1, exp: "(50 × 3) + (6 × 3) = 150 + 18 = 168." },
+          { tag: "2 Angka × 2 Angka", q: "12 × 11 = ...", options: ["122", "132", "142", "152"], answer: 1, exp: "12 × 11 = 12 × (10 + 1) = 120 + 12 = 132." },
+          { tag: "2 Angka × 2 Angka", q: "15 × 12 = ...", options: ["160", "170", "180", "190"], answer: 2, exp: "15 × 12 = 15 × 10 + 15 × 2 = 150 + 30 = 180." },
+          { tag: "2 Angka × 2 Angka", q: "24 × 10 = ...", options: ["204", "240", "2.400", "34"], answer: 1, exp: "24 × 10 = 240." },
+          { tag: "2 Angka × 2 Angka", q: "25 × 14 = ...", options: ["320", "340", "350", "360"], answer: 2, exp: "25 × 4 = 100 dan 25 × 10 = 250; total = 350." },
+          { tag: "3 Angka × 1 Angka", q: "120 × 4 = ...", options: ["420", "460", "480", "520"], answer: 2, exp: "12 × 4 = 48, tambahkan nol menjadi 480." },
+          { tag: "3 Angka × 1 Angka", q: "215 × 3 = ...", options: ["635", "645", "655", "665"], answer: 1, exp: "200×3 = 600; 15×3 = 45; 600 + 45 = 645." },
+          { tag: "3 Angka × 1 Angka", q: "305 × 2 = ...", options: ["600", "610", "620", "650"], answer: 1, exp: "300×2 = 600; 5×2 = 10; total = 610." },
+          { tag: "Kelipatan 10", q: "30 × 40 = ...", options: ["120", "700", "1.200", "12.000"], answer: 2, exp: "3 × 4 = 12, gabungkan dua angka nol menjadi 1.200." },
+          { tag: "Kelipatan 10", q: "50 × 20 = ...", options: ["100", "700", "1.000", "10.000"], answer: 2, exp: "5 × 2 = 10, gabungkan dua angka nol menjadi 1.000." },
+          { tag: "2 Angka × 2 Angka", q: "32 × 15 = ...", options: ["450", "460", "480", "500"], answer: 2, exp: "32 × 10 = 320; 32 × 5 = 160; 320 + 160 = 480." },
+          { tag: "2 Angka × 1 Angka", q: "75 × 4 = ...", options: ["280", "290", "300", "320"], answer: 2, exp: "75 × 4 = 300." },
+          { tag: "2 Angka × 2 Angka", q: "19 × 20 = ...", options: ["360", "380", "400", "420"], answer: 1, exp: "19 × 2 = 38, tambahkan nol menjadi 380." },
+          { tag: "3 Angka × 1 Angka", q: "150 × 6 = ...", options: ["800", "850", "900", "950"], answer: 2, exp: "15 × 6 = 90, tambahkan nol menjadi 900." },
+          { tag: "2 Angka × 2 Angka", q: "28 × 12 = ...", options: ["316", "326", "336", "346"], answer: 2, exp: "28 × 10 = 280; 28 × 2 = 56; 280 + 56 = 336." },
+          { tag: "2 Angka × 1 Angka", q: "64 × 5 = ...", options: ["300", "310", "320", "340"], answer: 2, exp: "64 × 5 = (64 ÷ 2) × 10 = 32 × 10 = 320." },
+          { tag: "Kelipatan 100", q: "12 × 100 = ...", options: ["120", "1.020", "1.200", "12.000"], answer: 2, exp: "12 × 100 = 1.200." },
+          { tag: "2 Angka × 2 Angka", q: "42 × 11 = ...", options: ["422", "452", "462", "472"], answer: 2, exp: "42 × 10 + 42 × 1 = 420 + 42 = 462." },
+          { tag: "3 Angka × 1 Angka", q: "125 × 8 = ...", options: ["800", "900", "1.000", "1.250"], answer: 2, exp: "125 × 8 = 1.000." }
+        ]
+      },
+
+      4: {
+        id: 4,
+        icon: "🚀",
+        badge: "Level 4 • Advanced (Fase C)",
+        title: "Pecahan, Desimal, Persen & Soal Cerita",
+        desc: "Perkalian pecahan, bilangan desimal, persen, serta pemecahan masalah bertingkat tingkat lanjut SD.",
+        color: "from-rose-500 to-pink-600",
+        tagBg: "bg-rose-50 text-rose-700 border-rose-200",
+        questions: [
+          { tag: "Pecahan × Bilangan Asli", q: "1/2 × 18 = ...", options: ["6", "9", "12", "36"], answer: 1, exp: "Setengah dari 18 adalah 18 ÷ 2 = 9." },
+          { tag: "Pecahan × Bilangan Asli", q: "3/4 × 20 = ...", options: ["10", "12", "15", "16"], answer: 2, exp: "(3 × 20) ÷ 4 = 60 ÷ 4 = 15." },
+          { tag: "Pecahan × Pecahan", q: "2/3 × 3/5 = ...", options: ["6/15", "2/5", "5/8", "6/8"], answer: 1, exp: "(2 × 3) / (3 × 5) = 6/15 = 2/5." },
+          { tag: "Pecahan × Pecahan", q: "1/4 × 2/3 = ...", options: ["2/12", "1/6", "3/7", "2/7"], answer: 1, exp: "(1 × 2) / (4 × 3) = 2/12 = 1/6." },
+          { tag: "Desimal × Bilangan Asli", q: "0,5 × 14 = ...", options: ["5", "7", "70", "0,7"], answer: 1, exp: "0,5 sama dengan 1/2, sehingga 0,5 × 14 = 7." },
+          { tag: "Desimal × Bilangan Asli", q: "1,2 × 5 = ...", options: ["5,2", "6,0", "6,2", "12,5"], answer: 1, exp: "1,2 × 5 = 6,0 (atau 6)." },
+          { tag: "Desimal × Desimal", q: "0,3 × 0,4 = ...", options: ["1,2", "0,12", "0,012", "0,7"], answer: 1, exp: "3 × 4 = 12, dengan total 2 angka di belakang koma menjadi 0,12." },
+          { tag: "Desimal × Desimal", q: "0,25 × 0,4 = ...", options: ["1,0", "0,1", "0,01", "0,29"], answer: 1, exp: "25 × 4 = 100; dengan 3 tempat desimal menjadi 0,100 = 0,1." },
+          { tag: "Persen × Bilangan", q: "25% × 80 = ...", options: ["15", "20", "25", "40"], answer: 1, exp: "25% = 1/4; (1/4) × 80 = 20." },
+          { tag: "Persen × Bilangan", q: "15% × 200 = ...", options: ["20", "25", "30", "35"], answer: 2, exp: "(15/100) × 200 = 15 × 2 = 30." },
+          { tag: "Soal Cerita Bertingkat", q: "Toko memiliki 6 dus buku. Tiap dus berisi 12 buku. Jika terjual 1/3 bagian, berapa buku yang terjual?", options: ["18 buku", "24 buku", "36 buku", "48 buku"], answer: 1, exp: "Total buku = 6 × 12 = 72. Terjual 1/3 × 72 = 24 buku." },
+          { tag: "Luas & Pecahan", q: "Panjang kebun 12,5 m dan lebar 4 m. Luas kebun tersebut adalah ...", options: ["40 m²", "45 m²", "50 m²", "52 m²"], answer: 2, exp: "Luas = 12,5 × 4 = 50 m²." },
+          { tag: "Campuran", q: "2,5 × 8 = ...", options: ["16", "18", "20", "22"], answer: 2, exp: "2,5 × 8 = (2 × 8) + (0,5 × 8) = 16 + 4 = 20." },
+          { tag: "Pecahan Campuran × Asli", q: "1 1/2 × 6 = ...", options: ["6", "7", "9", "12"], answer: 2, exp: "1 1/2 = 3/2; (3/2) × 6 = 18 ÷ 2 = 9." },
+          { tag: "Pecahan Campuran × Asli", q: "2 1/4 × 4 = ...", options: ["8", "9", "10", "12"], answer: 1, exp: "2 1/4 = 9/4; (9/4) × 4 = 9." },
+          { tag: "Soal Cerita Bertingkat", q: "Sebuah tangki air berisi 150 liter. Air digunakan sebanyak 0,4 bagian. Berapa liter air yang digunakan?", options: ["40 liter", "50 liter", "60 liter", "90 liter"], answer: 2, exp: "0,4 × 150 = 60 liter." },
+          { tag: "Desimal × 100", q: "0,08 × 100 = ...", options: ["0,8", "8", "80", "800"], answer: 1, exp: "Mengalikan dengan 100 menggeser koma ke kanan 2 tempat: 0,08 → 8." },
+          { tag: "Desimal × 10", q: "3,75 × 10 = ...", options: ["3,750", "37,5", "375", "0,375"], answer: 1, exp: "Menggeser koma ke kanan 1 tempat menghasilkan 37,5." },
+          { tag: "Persen × Desimal", q: "50% × 1,6 = ...", options: ["0,8", "8", "0,08", "1,1"], answer: 0, exp: "50% = 0,5; 0,5 × 1,6 = 0,8." },
+          { tag: "Soal Cerita Bertingkat", q: "Budi membeli 4 pak pulpen (@10 batang) dan memberikan 0,25 dari total pulpen kepada adiknya. Sisa pulpen Budi adalah ...", options: ["10 batang", "20 batang", "30 batang", "40 batang"], answer: 2, exp: "Total = 40. Diberikan 0,25 × 40 = 10. Sisa = 40 - 10 = 30 batang." },
+          { tag: "Pecahan × Pecahan", q: "4/5 × 5/8 = ...", options: ["1/2", "20/40", "9/13", "2/5"], answer: 0, exp: "(4 × 5) / (5 × 8) = 20/40 = 1/2." },
+          { tag: "Pangkat & Perkalian", q: "3² × 4 = ...", options: ["24", "36", "48", "144"], answer: 1, exp: "3² = 9; lalu 9 × 4 = 36." },
+          { tag: "Pangkat & Perkalian", q: "2³ × 5 = ...", options: ["30", "40", "50", "60"], answer: 1, exp: "2³ = 8; lalu 8 × 5 = 40." },
+          { tag: "Soal Cerita Bertingkat", q: "Harga 1 buku Rp12.500. Jika membeli 3 buku dan mendapat potongan 20%, berapa total yang harus dibayar?", options: ["Rp25.000", "Rp30.000", "Rp37.500", "Rp32.500"], answer: 1, exp: "3 × Rp12.500 = Rp37.500. Potongan 20% = Rp7.500. Dibayar = Rp37.500 - Rp7.500 = Rp30.000." },
+          { tag: "Operasi Lanjutan", q: "1,5 × 0,2 × 10 = ...", options: ["0,3", "3", "30", "1,5"], answer: 1, exp: "1,5 × 0,2 = 0,3; lalu 0,3 × 10 = 3." }
+        ]
+      }
+    };
+
+    let activeLevelId = 1;
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let answered = false;
+    let totalStars = parseInt(localStorage.getItem("cerdas_sd_stars") || "0", 10);
+
+    function init() {
+      updateStarsBadge();
+      renderLevelsGrid();
+    }
+
+    function updateStarsBadge() {
+      document.getElementById("totalStarsBadge").textContent = totalStars;
+    }
+
+    function renderLevelsGrid() {
+      const grid = document.getElementById("levelsGrid");
+      grid.innerHTML = "";
+
+      Object.values(MULTIPLICATION_LEVELS).forEach((lvl) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl p-6 border-2 border-amber-100 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5";
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${lvl.color} flex items-center justify-center text-3xl text-white shadow-sm">
+                ${lvl.icon}
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full border ${lvl.tagBg}">
+                ${lvl.questions.length} Soal
+              </span>
+            </div>
+            <p class="text-xs font-extrabold uppercase tracking-wide text-orange-600">${lvl.badge}</p>
+            <h3 class="text-xl font-bold text-slate-800">${lvl.title}</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">${lvl.desc}</p>
+          </div>
+          <button onclick="startLevel(${lvl.id})" class="btn-3d w-full bg-gradient-to-r ${lvl.color} text-white font-display font-bold py-3 rounded-2xl text-base">
+            Mulai ${lvl.badge.split("•")[0].trim()} ▶️
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(qObj, shouldShuffle) {
+      if (!shouldShuffle) return { ...qObj };
+      const indexed = qObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === qObj.answer
+      }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        ...qObj,
+        options: shuffled.map((item) => item.text),
+        answer: shuffled.findIndex((item) => item.isCorrect)
+      };
+    }
+
+    function startLevel(levelId) {
+      activeLevelId = levelId;
+      const lvl = MULTIPLICATION_LEVELS[levelId];
+      const shouldShuffle = document.getElementById("shuffleToggle").checked;
+
+      const baseList = shouldShuffle ? shuffleArray(lvl.questions) : [...lvl.questions];
+      currentQuestions = baseList.map((q) => prepareQuestion(q, shouldShuffle));
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+
+      document.getElementById("quizLevelIcon").textContent = lvl.icon;
+      document.getElementById("quizLevelTitle").textContent = `${lvl.badge} • ${lvl.title}`;
+      document.getElementById("quizLevelDesc").textContent = lvl.desc;
+
+      switchView("quizView");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const qObj = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById("questionCounter").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("liveScore").textContent = score;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById("questionTag").textContent = qObj.tag;
+      document.getElementById("questionText").textContent = qObj.q;
+
+      document.getElementById("feedbackBox").classList.add("hidden");
+      document.getElementById("nextBtn").classList.add("hidden");
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.onclick = () => checkAnswer(idx);
+        btn.id = `opt-${idx}`;
+        btn.className = "option-card w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 flex items-center gap-3.5 font-bold text-slate-700 text-base sm:text-lg";
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-display font-bold text-orange-600 shrink-0">
+            ${letters[idx]}
+          </span>
+          <span>${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const qObj = currentQuestions[currentIndex];
+      const isCorrect = selectedIndex === qObj.answer;
+
+      qObj.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${idx}`);
+        btn.disabled = true;
+        if (idx === qObj.answer) {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3.5 font-bold text-emerald-900 text-base sm:text-lg";
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 flex items-center gap-3.5 font-bold text-rose-900 text-base sm:text-lg";
+        } else {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 opacity-60 flex items-center gap-3.5 font-bold text-slate-500 text-base sm:text-lg";
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackHeader = document.getElementById("feedbackHeader");
+      const feedbackExplanation = document.getElementById("feedbackExplanation");
+
+      feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-900", "bg-amber-50", "border-amber-200", "text-amber-900");
+
+      if (isCorrect) {
+        correctCount++;
+        score = Math.round((correctCount / currentQuestions.length) * 100);
+        document.getElementById("liveScore").textContent = score;
+
+        feedbackBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+        feedbackHeader.innerHTML = "✅ Tepat Sekali!";
+      } else {
+        feedbackBox.classList.add("bg-amber-50", "border-amber-200", "text-amber-900");
+        feedbackHeader.innerHTML = "💡 Yuk Pelajari Caranya:";
+      }
+
+      feedbackExplanation.textContent = qObj.exp;
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? "Lihat Hasil Level 🏆" : "Soal Berikutnya ➡️";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = currentQuestions.length;
+      const wrongCount = total - correctCount;
+      const finalScore = Math.round((correctCount / total) * 100);
+
+      let earnedStars = 1;
+      let emoji = "👏";
+      let heading = "Bagus! Terus Latih Perkalianmu!";
+      if (finalScore >= 80) {
+        earnedStars = 3;
+        emoji = "🏆";
+        heading = "Luar Biasa! Kuasai Level Ini!";
+      } else if (finalScore >= 60) {
+        earnedStars = 2;
+        emoji = "🌟";
+        heading = "Hebat! Sudah Semakin Lancar!";
+      }
+
+      totalStars += earnedStars;
+      localStorage.setItem("cerdas_sd_stars", totalStars.toString());
+      updateStarsBadge();
+
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultHeading").textContent = heading;
+      document.getElementById("resultSubheading").textContent = `Level ${activeLevelId} (${total} soal) selesai dikerjakan.`;
+      document.getElementById("starsDisplay").textContent = "⭐".repeat(earnedStars) + "☆".repeat(3 - earnedStars);
+      document.getElementById("finalScoreValue").textContent = finalScore;
+      document.getElementById("correctCountValue").textContent = correctCount;
+      document.getElementById("wrongCountValue").textContent = wrongCount;
+
+      switchView("resultView");
+    }
+
+    function retryLevel() {
+      startLevel(activeLevelId);
+    }
+
+    function goToLevels() {
+      switchView("levelsView");
+    }
+
+    function switchView(viewId) {
+      ["levelsView", "quizView", "resultView"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+
+      const backBtn = document.getElementById("backLevelsBtn");
+      if (viewId === "levelsView") {
+        backBtn.classList.add("hidden");
+      } else {
+        backBtn.classList.remove("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    init();
+  </script>
+</body>
+</html>
